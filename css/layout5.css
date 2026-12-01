@@ -1,0 +1,56 @@
+/* ===== LAYOUT 5 · Thiết kế theo dashboard KV Đặng Quang Vinh — chỉ đổi giao diện, không đổi số liệu =====
+   Nền xanh nhạt · header trắng + vạch gradient · dải tab dạng viên thuốc nhiều màu · tiêu đề khối xanh có vạch trái
+   · thẻ bo 14px bóng xanh · bảng tiêu đề xanh #2563eb · dòng tổng xanh ngọc nhạt · font Be Vietnam Pro */
+:root:not([data-theme="dark"]){--l5-blue:#2563eb;--l5-cyan:#06b6d4;--l5-bg:#e8edfb;--l5-line:#dbe1ee;--l5-sh:0 4px 14px -8px rgba(37,99,235,.55);--l5-sh2:0 4px 16px -10px rgba(37,99,235,.6)}
+:root:not([data-theme="dark"]) body{background:var(--l5-bg)}
+
+/* Header trắng + vạch gradient */
+:root:not([data-theme="dark"]) header.h2{background:#fff!important;color:var(--ink)!important;border:0!important;border-radius:0 0 14px 14px;box-shadow:0 6px 20px -12px rgba(37,99,235,.6);position:relative;padding:12px 18px 14px!important}
+:root:not([data-theme="dark"]) header.h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:0 0 14px 14px;background:linear-gradient(90deg,var(--l5-blue),var(--l5-cyan))}
+:root:not([data-theme="dark"]) header.h2 h1{color:#0f172a!important;font-weight:800}
+:root:not([data-theme="dark"]) header.h2 h1 span,:root:not([data-theme="dark"]) header.h2 h1 small{color:var(--muted)!important}
+:root:not([data-theme="dark"]) header.h2 .logo{background:linear-gradient(135deg,var(--l5-blue),var(--l5-cyan))!important;color:#fff}
+:root:not([data-theme="dark"]) header.h2 .tg{background:rgba(183,121,31,.1)!important}
+:root:not([data-theme="dark"]) .hdrbtns .themebtn{background:#f1f5ff!important;border:1px solid var(--l5-line)!important;color:var(--l5-blue)!important}
+
+/* Dải tab viên thuốc */
+#mxbtn,#mxcur{display:none!important}
+#mxbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;justify-content:flex-end}
+#l5tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 4px 4px}
+#l5tabs button{border:0;border-radius:999px;padding:9px 16px;font:700 13px/1 'Be Vietnam Pro',inherit;color:#fff;cursor:pointer;background:var(--tc);box-shadow:0 2px 0 var(--td);transition:transform .12s,filter .12s;white-space:nowrap}
+#l5tabs button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#l5tabs button.on{background:linear-gradient(135deg,var(--l5-blue),var(--l5-cyan));box-shadow:0 8px 18px -6px var(--l5-blue),0 0 0 3px #fff,0 0 0 5px var(--l5-blue);transform:translateY(-1px)}
+#mx{display:flex;flex-direction:column-reverse}
+#mxm button{border-radius:999px!important;border:1.6px solid var(--l5-blue)!important;color:var(--l5-blue)!important;background:#fff!important;font-weight:700}
+#mxm button.on{background:var(--l5-blue)!important;color:#fff!important}
+#mxm button:disabled{opacity:.3;border-color:var(--l5-line)!important;color:var(--muted)!important}
+#mxbar::before{content:"📅 Tháng đang xem";font-size:13px;font-weight:600;margin-right:6px;color:var(--ink)}
+:root:not([data-theme="dark"]) #v3sticky{background:color-mix(in srgb,var(--l5-bg) 94%,transparent)!important}
+:root:not([data-theme="dark"]) #v3sticky .flt select{border:1.6px solid var(--l5-blue)!important;border-radius:8px!important;font-weight:700;color:var(--ink)!important;background:#fff!important}
+:root:not([data-theme="dark"]) #v3sticky .flt .fg label{color:var(--muted)!important}
+:root:not([data-theme="dark"]) #v3sticky .flt .seg{background:#fff!important;border:1.6px solid var(--l5-blue)!important;border-radius:999px;overflow:hidden}
+:root:not([data-theme="dark"]) #v3chips .chip{background:rgba(183,121,31,.12)!important;color:#b7791f!important;border:0!important;border-radius:999px}
+
+/* Tiêu đề khối: xanh, có vạch trái */
+:root:not([data-theme="dark"]) .pghead h2{color:var(--l5-blue)!important;font-size:19px!important;font-weight:800;padding-left:12px;border-left:4px solid var(--l5-blue);line-height:1.25}
+:root:not([data-theme="dark"]) .pghead p{padding-left:16px}
+:root:not([data-theme="dark"]) .panel h3,:root:not([data-theme="dark"]) .tbl-head h3{color:var(--l5-blue)!important}
+
+/* Thẻ & KPI */
+:root:not([data-theme="dark"]) .panel,:root:not([data-theme="dark"]) .v3card,:root:not([data-theme="dark"]) .kpi,:root:not([data-theme="dark"]) .v3k{border:0!important;border-radius:14px!important;box-shadow:var(--l5-sh)!important;background:#fff!important}
+:root:not([data-theme="dark"]) .kpi::before,:root:not([data-theme="dark"]) .v3k::before{width:4px;background:linear-gradient(180deg,var(--l5-blue),var(--l5-cyan))}
+:root:not([data-theme="dark"]) .kpi.good::before,:root:not([data-theme="dark"]) .v3k.good::before{background:#1f9d55}
+:root:not([data-theme="dark"]) .kpi.bad::before,:root:not([data-theme="dark"]) .v3k.bad::before{background:#e0392b}
+:root:not([data-theme="dark"]) .v3k.warn::before{background:#b7791f}
+:root:not([data-theme="dark"]) .k-lab,:root:not([data-theme="dark"]) .v3k .l{color:#2a59be!important}
+
+/* Bảng: tiêu đề xanh, dòng tổng xanh ngọc nhạt */
+:root:not([data-theme="dark"]) .panel table thead th:not([class*="g"]):not([class*="s"]):not(.cm){background:var(--l5-blue)!important;color:#fff!important;border-bottom:0!important}
+:root:not([data-theme="dark"]) .panel table thead th:first-child{border-top-left-radius:10px}
+:root:not([data-theme="dark"]) .panel table thead th:last-child{border-top-right-radius:10px}
+:root:not([data-theme="dark"]) .panel table tbody tr:hover td{background:#eef3ff}
+:root:not([data-theme="dark"]) .panel table tr.tot td,:root:not([data-theme="dark"]) #tbl tr.tot td{background:#c9eff6!important;color:#0f172a!important;font-weight:800}
+:root:not([data-theme="dark"]) .panel{overflow:hidden}
+@media(max-width:700px){#l5tabs button{padding:8px 12px;font-size:12px}#mxbar::before{display:none}}
+/* Dải tab cao 2–3 hàng nên không ghim khi cuộn (tránh che nội dung) */
+#v3sticky{position:static!important;backdrop-filter:none!important}
