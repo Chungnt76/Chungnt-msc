@@ -73,18 +73,28 @@
     p.innerHTML=h;
 
     function curTab(){var b=$('#nav2 button.on');return b?b.dataset.k:'ov';}
-    function curMonth(){var b=$('#fMonth button.on');return b?+b.dataset.m:11;}
+    function curMonth(){
+      if(curTab()==='ap'){var q=$('#apqM button.on'),qm=q&&{'0':10,'1':11}[q.dataset.m];if(qm)return qm;} /* AP Quý 4 có bộ chọn tháng riêng: T10 = nút 0, T11 = nút 1 */
+      var b=$('#fMonth button.on');return b?+b.dataset.m:11;}
     function open(v){p.hidden=!v;$('#mxbtn').setAttribute('aria-expanded',v?'true':'false');}
     function pick(k,m){
       open(false);
-      var mb=m&&$('#fMonth button[data-m="'+m+'"]');
-      if(k==='on7'){window.v2go(k);setTimeout(function(){if(mb&&!mb.classList.contains('on'))mb.click();setTimeout(update,60);},70);return;}
-      if(mb&&!mb.classList.contains('on'))mb.click();
-      setTimeout(function(){window.v2go(k);update();var t=$('#v3sticky');if(t&&window.scrollY>t.offsetTop+200)window.scrollTo({top:t.offsetTop,behavior:'auto'});},70);
+      if(k==='ap'&&(m===10||m===11)){ /* AP Quý 4: đổi tháng bằng bộ chọn riêng của tab để số liệu nhảy đúng tháng */
+        window.v2go(k);
+        setTimeout(function(){var q=$('#apqM button[data-m="'+(m-10)+'"]');if(q)q.click();setTimeout(function(){apChip(m);update();},60);},200);return;}
+      var mb=m&&AV[k].length>1&&$('#fMonth button[data-m="'+m+'"]'); /* tab chỉ có T11 không phụ thuộc bộ lọc tháng */
+      /* mở tab đích trước, rồi mới đổi tháng: bấm tháng khi tab cũ còn hiện sẽ bị chuyển sai tab / dựng sai tháng */
+      window.v2go(k);
+      setTimeout(function(){if(mb)mb.click();setTimeout(function(){window.v2go(k);update();var t=$('#v3sticky');if(t&&window.scrollY>t.offsetTop+200)window.scrollTo({top:t.offsetTop,behavior:'auto'});},60);},70);
     }
-    function defMonth(k){var a=AV[k],c=curMonth();return a.indexOf(c)>=0?c:(a.indexOf(11)>=0?11:a[a.length-1]);}
+    function apChip(m){
+      var c=$$('#v3chips .chip').filter(function(e){return /^Tháng \d+ ·/.test(e.textContent);})[0];if(!c||c.children.length)return;
+      var T=(typeof T11_META!=='undefined'?T11_META:{}),t=m===11?'Tháng 11 · MTD đến '+(T.last_date||'30/11')+' ('+(T.mtd_days||25)+'/'+(T.days_total||25)+' ngày làm việc)':null;
+      if(t&&c.textContent!==t)c.textContent=t;}
+    var shown=0; /* tháng đang hiển thị trên thanh T7–T11 (kể cả khi tab chỉ có T11) */
+    function defMonth(k){var a=AV[k],c=shown||curMonth();return a.indexOf(c)>=0?c:(a.indexOf(11)>=0?11:a[a.length-1]);}
     function update(){
-      var k=curTab(),m=curMonth(),a=AV[k]||MONTHS;
+      var k=curTab(),m=curMonth(),a=AV[k]||MONTHS;shown=(a.indexOf(m)>=0?m:a[a.length-1]);
       $('#mxcur').innerHTML='<span class="ic">'+(info[k]?info[k].ic:'')+'</span>'+(info[k]?info[k].t:'')+'<small>· Tháng '+(a.indexOf(m)>=0?m:a[a.length-1])+(NOTE[k]?' · '+NOTE[k]:'')+'</small>';
       $('#mxm').innerHTML=MONTHS.map(function(x){var ok=a.indexOf(x)>=0,on=(a.indexOf(m)>=0?m:a[a.length-1])===x;return '<button type="button" data-m="'+x+'"'+(ok?'':' disabled')+(on?' class="on"':'')+'>T'+x+'</button>';}).join('');
       $$('#mxp tr[data-k]').forEach(function(r){r.classList.toggle('cur',r.dataset.k===k);});
@@ -102,6 +112,7 @@
     var mo=new MutationObserver(function(){update();});
     mo.observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});
     var fm=$('#fMonth'); if(fm)mo.observe(fm,{attributes:true,subtree:true,attributeFilter:['class']});
+    var vc=$('#v3chips'); if(vc)new MutationObserver(function(){if(curTab()==='ap'&&curMonth()===11)apChip(11);}).observe(vc,{childList:true,subtree:true,characterData:true});
     update();
   });
 })();
