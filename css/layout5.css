@@ -52,5 +52,25 @@
 :root:not([data-theme="dark"]) .panel table tr.tot td,:root:not([data-theme="dark"]) #tbl tr.tot td{background:#c9eff6!important;color:#0f172a!important;font-weight:800}
 :root:not([data-theme="dark"]) .panel{overflow:hidden}
 @media(max-width:700px){#l5tabs button{padding:8px 12px;font-size:12px}#mxbar::before{display:none}}
-/* Dải tab cao 2–3 hàng nên không ghim khi cuộn (tránh che nội dung) */
-#v3sticky{position:static!important;backdrop-filter:none!important}
+
+/* GHIM khi cuộn: 1 hàng tab (cuộn ngang) + tháng, hàng lọc ASM/NPP/SS/ĐDKD — khoan sâu ở mọi tab */
+#v3sticky{position:sticky!important;top:0;z-index:60;padding:6px 4px 6px!important;margin-top:0!important;background:rgba(232,237,251,.97)!important;backdrop-filter:blur(8px);box-shadow:0 8px 16px -12px rgba(37,99,235,.55)}
+#mx{flex-direction:row!important;align-items:center;gap:10px;margin:0 0 4px!important}
+#l5tabs{flex:1;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;padding:6px 6px 8px!important;scrollbar-width:thin}
+#l5tabs button{flex:none;padding:8px 14px}
+#mxbar{flex:none;padding:0!important}
+#mxbar::before{display:none!important}
+#mxm button{height:30px!important;min-width:42px!important;padding:0 8px!important}
+#v3chips{margin-top:3px!important}
+@media(max-width:900px){#mx{flex-direction:column!important;align-items:stretch}}
+/* Luôn hiện hàng lọc, không thu gọn khi cuộn; bộ lọc ASM/NPP/SS/ĐDKD trong tab (Hội viên Tết, Combo, Tăng DS) cũng ghim dưới thanh trên */
+#v3sticky.compact:not(.open) .flt{display:block!important}
+#v3fltBtn,#v3sticky.compact #v3fltBtn{display:none!important}
+#v3sticky .flt{padding:2px 6px!important}
+#l5mirror{position:fixed;z-index:55;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 8px 16px -8px rgba(37,99,235,.7);padding:6px 12px}
+#l5mirror[hidden]{display:none}
+#l5mirror .flt{margin:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#l5mirror .flt select{max-width:230px}
+#l5mirror .flt button{border:1.6px solid var(--l5-blue,#2563eb);background:#fff;color:#2563eb;border-radius:999px;padding:6px 14px;font:700 12.5px 'Be Vietnam Pro',inherit;cursor:pointer}
+#l5mirror .flt button.on{background:#2563eb;color:#fff}
+#l5mirror .flt select{border:1.6px solid #2563eb;border-radius:8px;padding:6px 10px;font:600 12.5px 'Be Vietnam Pro',inherit;background:#fff;color:#1b2436}
