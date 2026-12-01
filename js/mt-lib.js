@@ -41,7 +41,7 @@ function detect(head){
   if(/Phân loại KH/.test(H)&&/Chỉ tiêu nền/.test(H)&&/SM UID/.test(H))return 'hv2';
   if(/Maxdoanh_so_4_brand_trong_diem/.test(H)&&/Chỉ_tiêu_nền/.test(H))return 'hv2';
   if(/newsale|MEMBER_TYPE|Chỉ_tiêu_nền/.test(H))return 'hv';
-  if(/Chỉ_tiêu_doanh_số|Doanh_số_thực_hiện|ONTOP/.test(H))return 'tds';
+  if(/Chỉ_tiêu_doanh_số|Doanh_số_thực_hiện|ONTOP/.test(H)||(/Detail Scheme/.test(H)&&/Chỉ tiêu doanh số/.test(H)))return 'tds';
   return null;
 }
 
@@ -119,7 +119,7 @@ function buildHV2(aoa,ctx,asof){
 
 /* ===== TĂNG DOANH SỐ: file data tăng doanh số (MBS ONTOP) ===== */
 function buildTDS(aoa,ctx,asof){
-  const c=cols(aoa[0],{sr:'SF_LV5_UID]',srn:'SF_LV5_FULLNAME]',ym:'YearMonthnumber]',kh:'OUTLET_CODE]',khn:['MCP-MASTER[OUTLET]','OUTLET]','OUTLET'],desc:'[DESCRIPTION]',ql:'[QualifiedLevel]',ct:'[Chỉ_tiêu_doanh_số]',th:'[Doanh_số_thực_hiện__Paid___Invoiced_]',pt:'[Điểm_thưởng_dự_kiến__ONTOP_]'});
+  const c=cols(aoa[0],{sr:['SF_LV5_UID]','SM UID'],srn:['SF_LV5_FULLNAME]','SM Name'],ym:['YearMonthnumber]','Tháng'],kh:['OUTLET_CODE]','Outlet Code'],khn:['MCP-MASTER[OUTLET]','OUTLET]','OUTLET','Outlet Name'],desc:['[DESCRIPTION]','Tên Chương trình'],ql:['[QualifiedLevel]','Cột mốc đạt'],ct:['[Chỉ_tiêu_doanh_số]','Chỉ tiêu doanh số'],th:['[Doanh_số_thực_hiện__Paid___Invoiced_]','Doanh số thực hiện (Paid & Invoiced)'],pt:['[Điểm_thưởng_dự_kiến__ONTOP_]','Điểm thưởng dự kiến']});
   const P=s=>/Bia/i.test(s)?3:/Chant/i.test(s)?1:/Mì|Mi\b/i.test(s)?0:/Cà phê|Ca phe/i.test(s)?2:-1;
   const SRM=srMap(ctx),sr=[],si=new Map(),rows=[],skip=new Map();let ym='';
   for(let i=1;i<aoa.length;i++){const r=aoa[i];if(!r||r[c.kh]==null||r[c.kh]==='')continue;ym=ym||String(r[c.ym]||'');
