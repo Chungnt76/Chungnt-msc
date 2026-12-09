@@ -2,7 +2,7 @@
    Thanh điều hướng mới thay cho dải tab ngang; bấm 1 ô (Tab × Tháng) sẽ đặt tháng và mở tab đó.
    Không đổi dữ liệu: chỉ gọi nút #fMonth và hàm window.v2go sẵn có. */
 (function(){
-  var MONTHS=[7,8,9,10,11];
+  var MONTHS=[7,8,9,10,11,12];
   var GROUPS=[
     ['1 · MCP tracking',['ov','on7']],
     ['2 · Fundamental: Hiệu suất, PC, LPPC',['hs','pc','nv5']],
@@ -12,9 +12,9 @@
     ['6 · Combo',['combo']],
     ['7 · Tăng doanh số',['tds']]];
   /* tháng có số liệu riêng cho từng tab (kiểm bằng cách đổi tháng và so nội dung tab) */
-  var AV={t11:[11],nv5:[11],hs:[11],spt:[11],tb:[11],hvt:[11],tds:[11],combo:[11],
-          ov:[7,8,9,10,11],so:[7,8,9,10,11],pc:[7,8,9,10,11],cat:[7,8,9,10,11],gr:[10],
-          hv:[9,10],r360:[10,11],ap:[10,11],on7:[10,11]};
+  var AV={t11:[11,12],nv5:[11,12],hs:[11,12],spt:[11,12],tb:[11,12],hvt:[11,12],tds:[11,12],combo:[11,12],
+          ov:[7,8,9,10,11,12],so:[7,8,9,10,11,12],pc:[7,8,9,10,11,12],cat:[7,8,9,10,11,12],gr:[10],
+          hv:[9,10],r360:[10,11,12],ap:[10,11,12],on7:[10,11,12]};
   var NOTE={gr:'10 tháng 2026 so với các năm trước',hv:'Hội viên Doanh nhân: T9 và T10',ap:'Chỉ tiêu E · HE · O quý 4',on7:'MTD tháng 10 và tháng 11',r360:'Review 360 theo tháng 10 và 11'};
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   function ready(f){if(document.getElementById('v3sticky')&&window.v2go)f();else setTimeout(function(){ready(f)},150);}
@@ -61,7 +61,7 @@
     sticky.insertBefore(mx,sticky.firstChild);
 
     var p=$('#mxp',mx);
-    var h='<table><thead><tr><th>Tab (nội dung)</th>'+MONTHS.map(function(m){return '<th class="'+(m===11?'cm':'')+'">T'+m+'<small>'+(m===11?'MTD':'')+'</small></th>';}).join('')+'</tr></thead><tbody>';
+    var h='<table><thead><tr><th>Tab (nội dung)</th>'+MONTHS.map(function(m){return '<th class="'+(m===11||m===12?'cm':'')+'">T'+m+'<small>'+(m===11?'MTD':(m===12?'khung':''))+'</small></th>';}).join('')+'</tr></thead><tbody>';
     GROUPS.forEach(function(g){
       h+='<tr class="gh"><td colspan="'+(MONTHS.length+1)+'">'+g[0]+'</td></tr>';
       g[1].forEach(function(k){ if(!info[k])return;
@@ -74,15 +74,17 @@
 
     function curTab(){var b=$('#nav2 button.on');return b?b.dataset.k:'ov';}
     function curMonth(){
+      if(window.T12ON)return 12;
       if(curTab()==='ap'){var q=$('#apqM button.on'),qm=q&&{'0':10,'1':11}[q.dataset.m];if(qm)return qm;} /* AP Quý 4 có bộ chọn tháng riêng: T10 = nút 0, T11 = nút 1 */
       var b=$('#fMonth button.on');return b?+b.dataset.m:11;}
     function open(v){p.hidden=!v;$('#mxbtn').setAttribute('aria-expanded',v?'true':'false');}
     function pick(k,m){
       open(false);
+      if(m===12){window.v2go(k);setTimeout(function(){window.t12Show&&window.t12Show(k);update();var t=$('#v3sticky');if(t&&window.scrollY>t.offsetTop+200)window.scrollTo({top:t.offsetTop,behavior:'auto'});},120);return;}
       if(k==='ap'&&(m===10||m===11)){ /* AP Quý 4: đổi tháng bằng bộ chọn riêng của tab để số liệu nhảy đúng tháng */
         window.v2go(k);
         setTimeout(function(){var q=$('#apqM button[data-m="'+(m-10)+'"]');if(q)q.click();setTimeout(function(){apChip(m);update();},60);},200);return;}
-      var mb=m&&AV[k].length>1&&$('#fMonth button[data-m="'+m+'"]'); /* tab chỉ có T11 không phụ thuộc bộ lọc tháng */
+      var mb=m&&AV[k].filter(function(x){return x!==12}).length>1&&$('#fMonth button[data-m="'+m+'"]'); /* tab chỉ có T11 không phụ thuộc bộ lọc tháng */
       /* mở tab đích trước, rồi mới đổi tháng: bấm tháng khi tab cũ còn hiện sẽ bị chuyển sai tab / dựng sai tháng */
       window.v2go(k);
       setTimeout(function(){if(mb)mb.click();setTimeout(function(){window.v2go(k);update();var t=$('#v3sticky');if(t&&window.scrollY>t.offsetTop+200)window.scrollTo({top:t.offsetTop,behavior:'auto'});},60);},70);
@@ -91,14 +93,15 @@
       var c=$$('#v3chips .chip').filter(function(e){return /^Tháng \d+ ·/.test(e.textContent);})[0];if(!c||c.children.length)return;
       var T=(typeof T11_META!=='undefined'?T11_META:{}),t=m===11?'Tháng 11 · MTD đến '+(T.last_date||'30/11')+' ('+(T.mtd_days||25)+'/'+(T.days_total||25)+' ngày làm việc)':null;
       if(t&&c.textContent!==t)c.textContent=t;}
+    function fb(a){return a.indexOf(11)>=0?11:a[a.length-1];} /* tháng mặc định khi tháng đang chọn không có ở tab */
     var shown=0; /* tháng đang hiển thị trên thanh T7–T11 (kể cả khi tab chỉ có T11) */
-    function defMonth(k){var a=AV[k],c=shown||curMonth();return a.indexOf(c)>=0?c:(a.indexOf(11)>=0?11:a[a.length-1]);}
+    function defMonth(k){var a=AV[k],c=shown||curMonth();return a.indexOf(c)>=0?c:(a.indexOf(11)>=0?11:fb(a));}
     function update(){
-      var k=curTab(),m=curMonth(),a=AV[k]||MONTHS;shown=(a.indexOf(m)>=0?m:a[a.length-1]);
-      $('#mxcur').innerHTML='<span class="ic">'+(info[k]?info[k].ic:'')+'</span>'+(info[k]?info[k].t:'')+'<small>· Tháng '+(a.indexOf(m)>=0?m:a[a.length-1])+(NOTE[k]?' · '+NOTE[k]:'')+'</small>';
-      $('#mxm').innerHTML=MONTHS.map(function(x){var ok=a.indexOf(x)>=0,on=(a.indexOf(m)>=0?m:a[a.length-1])===x;return '<button type="button" data-m="'+x+'"'+(ok?'':' disabled')+(on?' class="on"':'')+'>T'+x+'</button>';}).join('');
+      var k=curTab(),m=curMonth(),a=AV[k]||MONTHS;shown=(a.indexOf(m)>=0?m:fb(a));
+      $('#mxcur').innerHTML='<span class="ic">'+(info[k]?info[k].ic:'')+'</span>'+(info[k]?info[k].t:'')+'<small>· Tháng '+(a.indexOf(m)>=0?m:fb(a))+(NOTE[k]?' · '+NOTE[k]:'')+'</small>';
+      $('#mxm').innerHTML=MONTHS.map(function(x){var ok=a.indexOf(x)>=0,on=(a.indexOf(m)>=0?m:fb(a))===x;return '<button type="button" data-m="'+x+'"'+(ok?'':' disabled')+(on?' class="on"':'')+'>T'+x+'</button>';}).join('');
       $$('#mxp tr[data-k]').forEach(function(r){r.classList.toggle('cur',r.dataset.k===k);});
-      $$('#mxp .c[data-k]').forEach(function(c){c.classList.toggle('on',c.dataset.k===k&&+c.dataset.m===(a.indexOf(m)>=0?m:a[a.length-1]));});
+      $$('#mxp .c[data-k]').forEach(function(c){c.classList.toggle('on',c.dataset.k===k&&+c.dataset.m===(a.indexOf(m)>=0?m:fb(a)));});
     }
     mx.addEventListener('click',function(e){
       var t=e.target;
