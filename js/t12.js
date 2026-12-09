@@ -4,13 +4,14 @@
 (function(){
 var SEC={"ov": ["Tổng quan", "Bảng điểm ASM", "Bức tranh tổng quan — 2 tháng × kênh", "% Đạt activation theo ASM", "Cơ cấu theo nhóm khách hàng", "Active tháng 10 cùng kỳ so với tháng 11 theo ASM", "Active & độ phủ theo ASM → NPP → SS → ĐDKD", "Tách kênh Off Premise vs On Premise — Chỉ tiêu / Thực hiện", "Khoan sâu theo ASM → NPP → SS → ĐDKD — Tháng 11"], "on7": ["Kênh On 7 loại hình", "Tracking kênh On — 7 loại hình trọng tâm", "%ASO / MCP theo loại hình kênh On", "Khoan sâu ASM → NPP → SS → ĐDKD"], "hs": ["Hiệu suất bán hàng", "1. Theo ngày: call plan, PC, hiệu suất", "2. Theo ASM", "3. Khoan sâu ASM → NPP → SS → ĐDKD"], "pc": ["PC & LPPC", "PC bình quân/ngày theo ASM", "LPPC theo ASM", "PC/ngày & LPPC theo ASM → NPP → SS → ĐDKD", "PC & LPPC có / không P.Meat & Bia theo ASM → NPP → SS → ĐDKD"], "nv5": ["Giải pháp T11–12", "1. Mục tiêu tháng 11–12", "2. 7 mục tiêu T11: thực đạt vs mục tiêu và SO thêm", "3. GAP và mức lấp theo ASM", "4. Từng mục tiêu: ASM → NPP → SS", "5. Khả thi 7 mục tiêu theo ASM › SS: phải tăng bao nhiêu và đem về bao nhiêu SO", "6. Phiếu giao việc theo SS (có tên quầy, hội viên, ĐDKD)", "7. Mốc kiểm soát 14/11 · 21/11 · 28/11 · 30/11", "8. Tháng 12: giữ nhịp sau T11"], "t11": ["Tháng 11", "Số liệu Tháng 11 đã có (MTD)", "Tháng 11/2026 — so sánh với Tháng 10 & Tháng 9", "SO bình quân/ngày (tỷ đồng) theo ASM", "Chi tiết theo ASM → NPP → SS", "Tách kênh Off Premise vs On Premise — T11 so với T10"], "so": ["SO & Chỉ tiêu", "Bảng điểm ASM", "SO Tháng 11 so với Tháng 10 cùng kỳ", "SO bình quân/ngày làm việc (tỷ đồng) theo ASM", "Chỉ tiêu & thực hiện từng tháng (T8 → T11)", "Chi tiết ASM → NPP → SS"], "cat": ["Ngành hàng", "SO bình quân/ngày theo ngành hàng", "Chi tiết theo ngành hàng"], "ap": ["Chỉ tiêu AP Quý 4/2026 — E · HE · O", "Chỉ tiêu AP theo ASM → NPP → SS → ĐDKD", "Phân bổ chỉ tiêu Q4 theo tháng · theo ASM"], "spt": ["SP tập trung T11", "Sản phẩm tập trung Tháng 11", "1. Theo chương trình: KH áp dụng, đã mua, đạt ngưỡng, thưởng", "2. Chương trình × ASM › NPP › SS › ĐDKD", "3. SS cần chốt KH gần đạt"], "tb": ["Trưng bày T11", "Trưng bày Tháng 11", "1. Theo ASM › NPP › SS: KH tham gia, hình chụp, thưởng", "2. Theo từng chương trình: số KH tham gia", "3. Chương trình × ASM › NPP › SS › ĐDKD"], "r360": ["Review 360", "SO T11 so với Time gone theo ASM", "Điểm mạnh · Cần cải thiện · Hành động", "Xem chi tiết ở tab gốc", "Xếp hạng 5 ASM"], "hvt": ["Hội viên Masan", "VIP Đại sứ theo nhãn còn thiếu(KH đã đạt NV1 · nhãn dưới 150k)", "KH đạt NV1 chưa NV2 có doanh số lớn nhất(cần bổ sung nhãn)", "Hội viên Masan theo ASM / NPP / SS / ĐDKD(Triệu, sau chiết khấu)"], "combo": ["Combo", "Summary combo theo ASM / NPP / SS / ĐDKD(Triệu)", "Số đơn combo bán mỗi ngày(xanh = có bán, đỏ = chưa bán · tính đến 30/11 · tất cả", "Top 30 KH nhận combo nhiều nhất(tất cả chương trình · đến 30/11/2026)"], "tds": ["Tăng doanh số", "A · GẮN KẾT – TĂNG DOANH SỐChỉ tiêu theo từng KH · 4 chương trình", "Gắn kết theo ASM / NPP / SS / ĐDKD · Tất cả chương trình(Triệu, sau chiết khấu)", "Gắn kết theo chương trình · Toàn Miền(Triệu)"]};
 var SRC={
+ mcp:['Visit Schedule Report by Distributor – Sales Rep – Customer (MCP T12)','Danh sách quầy MCP, lịch viếng thăm T2–T7, tần suất','ok'],
  so:[['RAW_DATA SO theo tỉnh (Power BI, 5 file)','SO, kênh, ngành hàng, khoan sâu ASM→NPP→SS→ĐDKD'],['TARGETACTUAL BY STD SKU – BY SM (bản final)','Chỉ tiêu tháng 12 theo ASM/NPP/SS']],
  tgt:[['TARGETACTUAL BY STD SKU – BY SM (bản final)','Chỉ tiêu tháng 12']]
 };
 var TAB={
- ov:['so','tgt'],on7:['so'],hs:['so',['Visit Schedule Report by Distributor – Sales Rep – Customer','Call plan / lịch viếng thăm']],pc:['so'],
+ ov:['mcp','so','tgt'],on7:['mcp','so'],hs:['mcp','so',['Visit Schedule Report by Distributor – Sales Rep – Customer','Call plan / lịch viếng thăm']],pc:['mcp','so'],
  nv5:['so','tgt',['Hội viên Masan · Combo · Tăng DS · SP tập trung · Trưng bày T12','7 mục tiêu và GAP lấy từ các nguồn này']],
- t11:['so','tgt'],so:['so','tgt'],cat:['so'],r360:['so','tgt'],
+ t11:['mcp','so','tgt'],so:['mcp','so','tgt'],cat:['mcp','so'],r360:['mcp','so','tgt'],
  ap:[['Chỉ tiêu AP Quý 4 (E · HE · O) — đã có chỉ tiêu tháng 12','Thực hiện T12 lấy từ RAW_DATA SO'],'so'],
  spt:[['File chương trình Sản phẩm tập trung T12','KH áp dụng, ngưỡng, thưởng'],'so'],
  tb:[['File chương trình Trưng bày T12','KH tham gia, hình chụp, thưởng'],'so'],
@@ -21,6 +22,62 @@ var TAB={
 function conv(s){ /* tên mục của T11 → T12 (tháng so sánh lùi 1) */
   return s.replace(/Tháng (\d+)|T(\d+)(?!\d)/g,function(m,a,b){var n=+(a||b);if(n<9||n>11)return m;return a?'Tháng '+(n+1):'T'+(n+1);})
           .replace(/\s*(·|—)?\s*(tính )?đến \d+\/\d+(\/\d+)?/g,'').replace(/\(?(xanh|đỏ) = [^)]*\)?/g,'').replace(/Mốc kiểm soát [\d\/ ·]+/,'Mốc kiểm soát tháng 12').trim();}
+/* ===== KHỐI MCP THÁNG 12 (nạp từ Visit Schedule Report) ===== */
+var MC=null;
+function mc(){if(MC||typeof MCP12==='undefined')return MC;MC={R:MCP12.rows,A:MCP12.asm,P:MCP12.npp,S:MCP12.ss,T:MCP12.meta.types};return MC;}
+var f0=function(n){return Math.round(n).toLocaleString('vi-VN');};
+var dl=function(a,b){var d=a-b;return '<span style="color:'+(d>0?'#15803d':d<0?'#b91c1c':'#64748b')+';font-weight:700">'+(d>0?'+':'')+f0(d)+'</span>';};
+var TH='style="text-align:right"',THL='style="text-align:left"';
+var sum=function(a){return a.reduce(function(u,v){return u+v},0);};
+function isoWeek(y,m,d){var t=new Date(Date.UTC(y,m-1,d));var dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);var f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7);}
+/* call plan 1 ngày của 1 dòng MCP: T12 = cột 9..20 (e0..e5,o0..o5), T11 = cột 22..33 */
+function cpDay(r,y,m,d,prev){var wd=(new Date(Date.UTC(y,m-1,d)).getUTCDay()+6)%7;if(wd>5)return 0;var iw=isoWeek(y,m,d);return r[(prev?22:9)+(iw%2===0?0:6)+wd];}
+function agg(keyf,rows){var o={};rows.forEach(function(r){var k=keyf(r);var a=o[k]||(o[k]={q:0,p:0,off:0,on:0,v:0,sr:{},ss:{},npp:{}});a.q+=r[8];a.p+=r[21];if(r[8]){if(r[5])a.on+=r[8];else a.off+=r[8];if(r[6])a.v+=r[8];a.sr[r[4]]=1;a.ss[r[2]]=1;a.npp[r[1]]=1;}});return o;}
+function tbl(h,b){return '<div style="overflow:auto"><table><thead><tr>'+h+'</tr></thead><tbody>'+b+'</tbody></table></div>';}
+function tree(M){
+  var by=function(rows,key){var o={};rows.forEach(function(r){(o[key(r)]=o[key(r)]||[]).push(r);});return o;};
+  var line=function(name,rows){var q=0,p=0,on=0;rows.forEach(function(r){q+=r[8];p+=r[21];if(r[5])on+=r[8];});return '<span style="flex:1">'+name+'</span><span style="width:78px;text-align:right">'+f0(p)+'</span><span style="width:78px;text-align:right"><b>'+f0(q)+'</b></span><span style="width:70px;text-align:right">'+dl(q,p)+'</span><span style="width:70px;text-align:right">'+f0(q-on)+'</span><span style="width:70px;text-align:right">'+f0(on)+'</span>';};
+  function lvl(rows,keys,i){var key=keys[i],g=by(rows,key.f),qs=function(n){return sum(g[n].map(function(r){return r[8]}))},names=Object.keys(g).sort(function(a,b){return qs(b)-qs(a);});
+    return names.map(function(n){var rs=g[n],lab=key.n(n,rs),row='display:flex;gap:6px;align-items:center;padding:5px 8px 5px '+(8+i*18)+'px;border-bottom:1px solid var(--line);font-size:13px';
+      if(i===keys.length-1)return '<div style="'+row+'">'+line(lab,rs)+'</div>';
+      return '<details><summary style="cursor:pointer;list-style:none;'+row+'">'+line('▸ '+lab,rs)+'</summary>'+lvl(rs,keys,i+1)+'</details>';}).join('');}
+  var keys=[{f:function(r){return r[0]},n:function(n){return '<b>'+M.A[n]+'</b>'}},{f:function(r){return r[1]},n:function(n){return M.P[n]}},{f:function(r){return r[2]},n:function(n){return M.S[n].replace(/^[^-]*-/,'')}},{f:function(r){return r[4]},n:function(n,rs){return rs[0][3]+' <small style="color:var(--muted)">'+n+'</small>'}}];
+  return '<div style="border:1px solid var(--line);border-radius:10px;overflow:hidden"><div style="display:flex;gap:6px;padding:7px 8px;background:var(--chip);font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted)"><span style="flex:1">ASM → NPP → SS → ĐDKD</span><span style="width:78px;text-align:right">Quầy T11</span><span style="width:78px;text-align:right">Quầy T12</span><span style="width:70px;text-align:right">Δ</span><span style="width:70px;text-align:right">Off</span><span style="width:70px;text-align:right">On</span></div>'+lvl(M.R.filter(function(r){return r[8]+r[21]>0}),keys,0)+'</div>';}
+function mcpOv(M){
+  var A=agg(function(r){return r[0]},M.R),tot={q:0,p:0,off:0,on:0,v:0,sr:{},ss:{},npp:{}};
+  var ks=Object.keys(A).sort(function(a,b){return A[b].q-A[a].q;});
+  ks.forEach(function(k){var a=A[k];tot.q+=a.q;tot.p+=a.p;tot.off+=a.off;tot.on+=a.on;tot.v+=a.v;Object.keys(a.sr).forEach(function(x){tot.sr[x]=1});Object.keys(a.ss).forEach(function(x){tot.ss[x]=1});Object.keys(a.npp).forEach(function(x){tot.npp[x]=1});});
+  var n=function(o){return Object.keys(o).length;};
+  var cards=[['Quầy MCP T12',f0(tot.q),'T11: '+f0(tot.p)+' ('+(tot.q-tot.p>0?'+':'')+f0(tot.q-tot.p)+')'],['Off Premise',f0(tot.off),f0(tot.off/tot.q*100)+'% quầy'],['On Premise',f0(tot.on),f0(tot.on/tot.q*100)+'% quầy'],['Quầy VIP (VIP3·VIP5·SI)',f0(tot.v),f0(tot.v/tot.q*100)+'% quầy'],['ĐDKD · SS · NPP',n(tot.sr)+' · '+n(tot.ss)+' · '+n(tot.npp),'Quầy / ĐDKD: '+f0(tot.q/n(tot.sr))]];
+  var h='<h3 style="color:var(--sky7)">✓ MCP tháng 12 — đã có số liệu (file xuất '+MCP12.meta.asof+')</h3><div class="ref">'+cards.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b><small>'+c[2]+'</small></div>';}).join('')+'</div>';
+  var rows=ks.map(function(k){var a=A[k];return '<tr><td style="text-align:left"><b>'+M.A[k]+'</b></td><td '+TH+'>'+f0(a.p)+'</td><td '+TH+'><b>'+f0(a.q)+'</b></td><td '+TH+'>'+dl(a.q,a.p)+'</td><td '+TH+'>'+f0(a.off)+'</td><td '+TH+'>'+f0(a.on)+'</td><td '+TH+'>'+f0(a.v)+'</td><td '+TH+'>'+n(a.sr)+'</td><td '+TH+'>'+f0(a.q/n(a.sr))+'</td></tr>';}).join('')+'<tr style="font-weight:800;background:var(--chip)"><td style="text-align:left">TOÀN MIỀN</td><td '+TH+'>'+f0(tot.p)+'</td><td '+TH+'>'+f0(tot.q)+'</td><td '+TH+'>'+dl(tot.q,tot.p)+'</td><td '+TH+'>'+f0(tot.off)+'</td><td '+TH+'>'+f0(tot.on)+'</td><td '+TH+'>'+f0(tot.v)+'</td><td '+TH+'>'+n(tot.sr)+'</td><td '+TH+'>'+f0(tot.q/n(tot.sr))+'</td></tr>';
+  h+=tbl('<th '+THL+'>ASM</th><th '+TH+'>Quầy T11</th><th '+TH+'>Quầy T12</th><th '+TH+'>Δ</th><th '+TH+'>Off</th><th '+TH+'>On</th><th '+TH+'>VIP</th><th '+TH+'>ĐDKD</th><th '+TH+'>Quầy/ĐDKD</th>',rows);
+  h+='<h3>Khoan sâu MCP ASM → NPP → SS → ĐDKD (bấm để mở)</h3>'+tree(M);
+  return h+'<p style="color:var(--muted);font-size:12.5px">MCP = quầy Off + On trong file Visit Schedule (bỏ kênh Vãng lai). Chưa có SO tháng 12 nên chưa tính Active/ASO, %Đạt, độ phủ.</p>';}
+function mcpOn7(M){
+  var T=M.T.slice(0,8),A={};M.R.forEach(function(r){if(!r[5])return;var a=A[r[0]]||(A[r[0]]={q:Array(8).fill(0),p:Array(8).fill(0)});if(r[7]<8){a.q[r[7]]+=r[8];a.p[r[7]]+=r[21];}});
+  var ks=Object.keys(A).sort(function(a,b){return sum(A[b].q)-sum(A[a].q);});
+  var tq=Array(8).fill(0),tp=Array(8).fill(0);
+  var cell=function(v,p){return '<td '+TH+'>'+f0(v)+'<br><small>'+dl(v,p)+'</small></td>';};
+  var rows=ks.map(function(k){var a=A[k];a.q.forEach(function(v,i){tq[i]+=v;tp[i]+=a.p[i]});return '<tr><td style="text-align:left"><b>'+M.A[k]+'</b></td>'+a.q.map(function(v,i){return cell(v,a.p[i]);}).join('')+cell(sum(a.q),sum(a.p))+'</tr>';}).join('');
+  rows+='<tr style="font-weight:800;background:var(--chip)"><td style="text-align:left">TOÀN MIỀN</td>'+tq.map(function(v,i){return cell(v,tp[i]);}).join('')+cell(sum(tq),sum(tp))+'</tr>';
+  return '<h3 style="color:var(--sky7)">✓ MCP kênh On tháng 12 theo loại hình — đã có số liệu (file xuất '+MCP12.meta.asof+')</h3>'+tbl('<th '+THL+'>ASM</th>'+T.map(function(x){return '<th '+TH+'>'+x+'</th>'}).join('')+'<th '+TH+'>Tổng On</th>',rows)+'<p style="color:var(--muted);font-size:12.5px">Số quầy MCP kênh On T12 (dòng nhỏ = chênh so với T11). %ASO / MCP theo loại hình sẽ tính khi có SO tháng 12.</p>';}
+function mcpHs(M){
+  var y=2026,mo=12,dn=['CN','T2','T3','T4','T5','T6','T7'],days=[];
+  for(var d=1;d<=31;d++){var w=new Date(Date.UTC(y,mo-1,d)).getUTCDay(),c=0;M.R.forEach(function(r){c+=cpDay(r,y,mo,d,false)});days.push({d:d,w:w,c:c});}
+  var wd=days.filter(function(x){return x.w!==0}),tot=sum(wd.map(function(x){return x.c}));
+  var p=[];for(var d=1;d<=30;d++){if(new Date(Date.UTC(2026,10,d)).getUTCDay()===0)continue;var c=0;M.R.forEach(function(r){c+=cpDay(r,2026,11,d,true)});p.push(c);}
+  var ptot=sum(p),n11=p.length,srs={};M.R.forEach(function(r){if(r[8])srs[r[4]]=1});var nSR=Object.keys(srs).length,avg=tot/wd.length,pav=ptot/n11;
+  var cards=[['Ngày làm việc T12',wd.length+' ngày','trừ CN 6·13·20·27 (T11: '+n11+' ngày)'],['Call plan T12 (cả tháng)',f0(tot),'T11: '+f0(ptot)],['Call plan bình quân/ngày',f0(avg),'T11: '+f0(pav)+' ('+(avg-pav>=0?'+':'')+f0(avg-pav)+')'],['Call plan/ĐDKD/ngày',(avg/nSR).toFixed(1),nSR+' ĐDKD có MCP']];
+  var h='<h3 style="color:var(--sky7)">✓ Call plan tháng 12 theo MCP — đã có số liệu (file xuất '+MCP12.meta.asof+')</h3><div class="ref">'+cards.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b><small>'+c[2]+'</small></div>';}).join('')+'</div>';
+  var rows=days.map(function(x){var iw=isoWeek(y,mo,x.d),s=x.w===0;return '<tr style="'+(s?'color:#94a3b8;background:var(--chip)':'')+'"><td style="text-align:left"><b>'+x.d+'/12</b> '+dn[x.w]+'</td><td '+TH+'>'+(s?'—':f0(x.c))+'</td><td '+TH+'>'+(s?'':'tuần '+iw+(iw%2===0?' (chẵn)':' (lẻ)'))+'</td><td '+TH+'>'+(s?'':(x.c/nSR).toFixed(1))+'</td></tr>';}).join('')+'<tr style="font-weight:800;background:var(--chip)"><td style="text-align:left">Cả tháng 12</td><td '+TH+'>'+f0(tot)+'</td><td></td><td '+TH+'>'+(avg/nSR).toFixed(1)+'/ngày</td></tr>';
+  h+=tbl('<th '+THL+'>Ngày</th><th '+TH+'>Call plan (KH theo lịch MCP)</th><th '+TH+'>Tuần ISO</th><th '+TH+'>Call plan/ĐDKD</th>',rows);
+  var A={};M.R.forEach(function(r){var a=A[r[0]]||(A[r[0]]={c:0,p:0,sr:{}});wd.forEach(function(x){a.c+=cpDay(r,y,mo,x.d,false)});for(var d=1;d<=30;d++){if(new Date(Date.UTC(2026,10,d)).getUTCDay())a.p+=cpDay(r,2026,11,d,true)}if(r[8])a.sr[r[4]]=1;});
+  var ks=Object.keys(A).sort(function(a,b){return A[b].c-A[a].c});
+  var r2=ks.map(function(k){var a=A[k],c=a.c/wd.length,q=a.p/n11,s=Object.keys(a.sr).length;return '<tr><td style="text-align:left"><b>'+M.A[k]+'</b></td><td '+TH+'>'+f0(q)+'</td><td '+TH+'><b>'+f0(c)+'</b></td><td '+TH+'>'+dl(c,q)+'</td><td '+TH+'>'+s+'</td><td '+TH+'>'+(c/s).toFixed(1)+'</td></tr>';}).join('');
+  h+='<h3>Call plan bình quân/ngày làm việc theo ASM</h3>'+tbl('<th '+THL+'>ASM</th><th '+TH+'>T11 ('+n11+' ngày)</th><th '+TH+'>T12 ('+wd.length+' ngày)</th><th '+TH+'>Δ</th><th '+TH+'>ĐDKD</th><th '+TH+'>Call plan/ĐDKD</th>',r2);
+  return h+'<p style="color:var(--muted);font-size:12.5px">Call plan = số KH có lịch viếng thăm ngày đó theo MCP (cờ T2–T7, F2 theo tuần chẵn/lẻ, F4 hằng tuần, F8 hai buổi/tuần), bỏ kênh Vãng lai — cùng quy tắc T11. PC và hiệu suất PC/Call plan sẽ có khi nạp SO tháng 12.</p>';}
+function mcpBlock(k){var M=mc();if(!M)return '';try{return k==='ov'?mcpOv(M):k==='on7'?mcpOn7(M):k==='hs'?mcpHs(M):'';}catch(e){console.error(e);return '';}}
 function ready(f){if(document.getElementById('v3sticky')&&window.v2go&&document.getElementById('pgT11'))f();else setTimeout(function(){ready(f)},200);}
 ready(function(){
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -47,12 +104,13 @@ ready(function(){
     }catch(e){} return r;}
   function render(k){
     var secs=(SEC[k]||[]).slice(1).map(conv), src=[];
-    (TAB[k]||['so']).forEach(function(x){if(x==='so')SRC.so.forEach(function(y){src.push(y)});else if(x==='tgt')SRC.tgt.forEach(function(y){src.push(y)});else src.push(x);});
+    (TAB[k]||['so']).forEach(function(x){if(x==='so')SRC.so.forEach(function(y){src.push(y)});else if(x==='tgt')SRC.tgt.forEach(function(y){src.push(y)});else if(x==='mcp')src.push(SRC.mcp);else src.push(x);});
     var seen={};src=src.filter(function(x){if(seen[x[0]])return false;seen[x[0]]=1;return true;});
-    var h='<div class="t12h"><h2>'+nm(k)+' · Tháng 12/2026</h2><span class="t12chip">Chưa có data T12 — khung đã sẵn sàng</span><span class="t12chip s">Tháng 12: 27 ngày làm việc (trừ Chủ nhật 6·13·20·27)</span></div>';
+    var h='<div class="t12h"><h2>'+nm(k)+' · Tháng 12/2026</h2>'+((typeof MCP12!=='undefined'&&(TAB[k]||[]).indexOf('mcp')>=0)?'<span class="t12chip s">Đã nạp MCP T12 ('+MCP12.meta.asof+') · chờ SO / Target</span>':'<span class="t12chip">Chưa có data T12 — khung đã sẵn sàng</span>')+'<span class="t12chip s">Tháng 12: 27 ngày làm việc (trừ Chủ nhật 6·13·20·27)</span></div>';
     var rf=ref(k);if(rf.length)h+='<h3>Tham chiếu Tháng 11 (đã chốt)</h3><div class="ref">'+rf.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>';}).join('')+'</div>';
-    h+='<h3>Các mục sẽ hiển thị (giống Tháng 11)</h3><div class="t12g">'+secs.map(function(s,i){return '<div class="t12c"><b>'+s+'</b><small>Chờ số liệu tháng 12</small><div class="sk"></div></div>';}).join('')+'</div>';
-    h+='<h3>Nguồn dữ liệu cần nạp</h3><table><thead><tr><th>File</th><th>Dùng cho</th><th>Trạng thái</th></tr></thead><tbody>'+src.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td><span class="t12chip">Chưa nạp</span></td></tr>';}).join('')+'</tbody></table>';
+    h+=mcpBlock(k);
+    h+='<h3>Các mục còn chờ số liệu (giống Tháng 11)</h3><div class="t12g">'+secs.map(function(s,i){return '<div class="t12c"><b>'+s+'</b><small>Chờ số liệu tháng 12</small><div class="sk"></div></div>';}).join('')+'</div>';
+    h+='<h3>Nguồn dữ liệu cần nạp</h3><table><thead><tr><th>File</th><th>Dùng cho</th><th>Trạng thái</th></tr></thead><tbody>'+src.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+(x[2]==='ok'&&typeof MCP12!=='undefined'?'<span class="t12chip s">Đã nạp · '+MCP12.meta.asof+'</span>':'<span class="t12chip">Chưa nạp</span>')+'</td></tr>';}).join('')+'</tbody></table>';
     h+='<p style="color:var(--muted);font-size:12.5px">Khi anh gửi file tháng 12 (kèm ngày chốt), em nạp vào đúng các mục trên, đồng bộ tất cả tab và nhãn ngày như T11.</p>';
     pg.innerHTML=h;}
   function hideT12(){if(!window.T12ON)return;window.T12ON=false;pg.hidden=true;}
