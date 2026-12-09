@@ -23,7 +23,7 @@
     f();if(window.ResizeObserver)new ResizeObserver(f).observe(s);window.addEventListener('resize',f);}
   go();
 })();
-/* Thanh lọc ASM/NPP/SS/ĐDKD của tab Hội viên Tết · Combo · Tăng DS: khi cuộn qua, hiện bản sao ghim dưới thanh trên;
+/* Thanh lọc ASM/NPP/SS/ĐDKD của tab Hội viên Masan · Combo · Tăng DS: khi cuộn qua, hiện bản sao ghim dưới thanh trên;
    thao tác trên bản sao được chuyển nguyên sang bộ lọc gốc (không đổi dữ liệu, không đổi DOM gốc) */
 (function(){
   var bar=null,src=null,last='';

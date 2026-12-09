@@ -1,4 +1,4 @@
-/* Gói các mục (.sec) của 3 tab Hội viên Tết · Tăng doanh số · Combo thành .panel để có nút Tập trung / Trình chiếu như các tab khác */
+/* Gói các mục (.sec) của 3 tab Hội viên Masan · Tăng doanh số · Combo thành .panel để có nút Tập trung / Trình chiếu như các tab khác */
 (function(){
   const ROOTS=['hvv11','tdsv11','cbv11'];
   function panelize(root){

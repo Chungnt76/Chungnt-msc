@@ -63,7 +63,7 @@
 #mxm button{height:30px!important;min-width:42px!important;padding:0 8px!important}
 #v3chips{margin-top:3px!important}
 @media(max-width:900px){#mx{flex-direction:column!important;align-items:stretch}}
-/* Luôn hiện hàng lọc, không thu gọn khi cuộn; bộ lọc ASM/NPP/SS/ĐDKD trong tab (Hội viên Tết, Combo, Tăng DS) cũng ghim dưới thanh trên */
+/* Luôn hiện hàng lọc, không thu gọn khi cuộn; bộ lọc ASM/NPP/SS/ĐDKD trong tab (Hội viên Masan, Combo, Tăng DS) cũng ghim dưới thanh trên */
 #v3sticky.compact:not(.open) .flt{display:block!important}
 #v3fltBtn,#v3sticky.compact #v3fltBtn{display:none!important}
 #v3sticky .flt{padding:2px 6px!important}

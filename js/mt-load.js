@@ -1,4 +1,4 @@
-/* NẠP FILE EXCEL MỚI cho 3 tab Hội viên Tết · Tăng doanh số · Combo (ngay trên trang chính)
+/* NẠP FILE EXCEL MỚI cho 3 tab Hội viên Masan · Tăng doanh số · Combo (ngay trên trang chính)
    - Đọc file Excel xuất Power BI bằng SheetJS (lib/xlsx.full.min.js, tải khi bấm nút)
    - Dựng dữ liệu bằng js/mt-lib.js, cập nhật TẠI CHỖ các biến CBT11 / COMBO11 / HVT11 / TDS11 (các tab khác dùng chung thấy số mới)
    - "Tải dữ liệu cập nhật" → file .zip chứa data/*.js mới để up đè lên GitHub (link giữ nguyên) */
@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id);
 const PAGES=[['pgHvt','hvv11','renderHvt'],['pgTds','tdsv11','renderTds'],['pgCombo','cbv11','renderCombo']];
 const HEAD={CBT11:'/* Combo tracking T11: [sri,g,nKH,ctso,dsMTD,KHmua,KHnhan,suat,ctsoNhom,dsNhom,dsDonCombo] — KHnhan/suat cập nhật theo file combo mới */',
   COMBO11:'/* Combo T11 — 1 dòng = (KH, ngày, mã CT): [srIdx, mã KH, tên KH, nhóm(0 OFF/1 ON/2 NHÀ HÀNG), idx CT, ngày, suất, SL mua, DS, trong tuyến(1/0)] */',
-  HVT11:'/* Hội viên Tết T11 — 1 dòng = KH: [sri, mã KH, tên, loại(0 VIP/1 Đại sứ), đơn chờ, DS newsale, chỉ tiêu nền, QL, point, reward, Chanté, Chinsu, Kokomi, Nam Ngư (SALE2), type] */',
+  HVT11:'/* Hội viên Masan T11 — 1 dòng = KH: [sri, mã KH, tên, loại(0 VIP/1 Đại sứ), đơn chờ, DS newsale, chỉ tiêu nền, QL, point, reward, Chanté, Chinsu, Kokomi, Nam Ngư (SALE2), type] */',
   TDS11:'/* Tăng doanh số T11 (gắn kết ONTOP) — 1 dòng = KH × CT: [sri, mã KH, tên KH, ct(0 Mì/1 Chanté/2 Cà phê/3 Bia), DS nền, DS thực hiện, QualifiedLevel, điểm thưởng dự kiến] */'};
 const RAW={}, CHANGED=new Set();
 const G=k=>{try{return eval(k);}catch(e){return undefined;}}; /* đọc biến const toàn cục */

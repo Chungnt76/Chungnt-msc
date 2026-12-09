@@ -593,7 +593,7 @@
 :is(#cbv11,#hvv11,#tdsv11) .cards.prog .pc .st small{font-size:10px;line-height:1.25}
 :is(#cbv11,#hvv11,#tdsv11) .wrap{padding:0!important}
 
-/* ---- tab Hội viên Tết ---- */
+/* ---- tab Hội viên Masan ---- */
 #hvv11 .tp{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#e3ebff;color:#2f55d4}
 #hvv11 .tp.ds{background:#ffe9dc;color:#c2500c}
 #hvv11 .bar{height:6px;border-radius:6px;background:#eceff7;margin:6px 0;overflow:hidden}#hvv11 .bar i{display:block;height:100%;background:#e2a100}
@@ -627,7 +627,7 @@
 #hvv11 .winp{display:inline-block;background:#16a34a;color:#fff!important;font-weight:900;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
 :root[data-theme="dark"] #hvv11 .kc.win{background:linear-gradient(135deg,#064e3b,#0b2e22)!important}:root[data-theme="dark"] #hvv11 .kc.win b,:root[data-theme="dark"] #hvv11 .kc.win small,:root[data-theme="dark"] #hvv11 .kc.win em,:root[data-theme="dark"] #hvv11 .kc.win span{color:#bbf7d0!important}
 
-/* Cỡ chữ lớn hơn (yêu cầu 12/11) cho 3 tab Hội viên Tết · Tăng doanh số · Combo */
+/* Cỡ chữ lớn hơn (yêu cầu 12/11) cho 3 tab Hội viên Masan · Tăng doanh số · Combo */
 :is(#cbv11,#hvv11,#tdsv11) table,:is(#cbv11,#hvv11,#tdsv11) table.fund{font-size:15px!important}
 :is(#cbv11,#hvv11,#tdsv11) table td,:is(#cbv11,#hvv11,#tdsv11) table.fund td{font-size:15px!important;padding:9px 12px!important}
 :is(#cbv11,#hvv11,#tdsv11) table.fund thead th,:is(#cbv11,#hvv11,#tdsv11) table thead th{font-size:14px!important;padding:11px 10px!important}

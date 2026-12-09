@@ -1,4 +1,4 @@
-/* Tab "Giải pháp T11–12": 7 mục tiêu T11 (ASO Off 95% · ASO On 75% · LPPC Off +1 line/PC · PC/Call plan Off 70% · On 50% · Hội viên Tết 70% · Combo Off 70%)
+/* Tab "Giải pháp T11–12": 7 mục tiêu T11 (ASO Off 95% · ASO On 75% · LPPC Off +1 line/PC · PC/Call plan Off 70% · On 50% · Hội viên Masan 70% · Combo Off 70%)
    Khoan sâu ASM → NPP → SS. Số liệu live từ dashboard (T11, T10, T9, T11S, ON7_11, GP11, HS11, HVT11, CBT11). Mọi số SO thêm là ƯỚC TÍNH, tham số sửa được. */
 (function(){
 const X=()=>window.GPX;
@@ -57,10 +57,10 @@ function compute(){
     for(let j=0;j<HM.days;j++){ if(j<LD){cp+=r[5][j];pcv+=r[6][j];so+=r[9][j]*1e3;} else cpr+=r[5][j]; }
     const h=r[3]===1?o.hs.N:o.hs.O; h.cp+=cp;h.pc+=pcv;h.so+=so;h.cpr+=cpr;
     const sk=String(r[2])+'|'+r[3]; let e=o.hsM.get(sk); if(!e){e={name:r[1],oo:r[3]===1?'On':'Off',cp:0,pc:0};o.hsM.set(sk,e);} e.cp+=cp;e.pc+=pcv;});
-  // Hội viên Tết: KH đạt NV1 (DS ≥ 95% nền); dự phóng cuối tháng = DS + DS/ngày × ngày còn lại × hệ số tăng tốc
+  // Hội viên Masan: KH đạt NV1 (DS ≥ 95% nền); dự phóng cuối tháng = DS + DS/ngày × ngày còn lại × hệ số tăng tốc
   HVT11.rows.forEach(r=>{const m=HVT11.sr[r[0]], o=m&&ssOf(m); if(!o)return; const b=r[6],ds=r[5]; const h=o.hv; h.n++; if(!(b>0))return;
     if(ds>=0.95*b)h.m1++; const proj=ds+ds/d*rem*k; if(proj>=0.95*b)h.auto++; else h.L.push({gap:0.95*b-proj,code:r[1],name:r[2],sr:m[1],ds,base:b});});
-  // Hội viên Doanh nhân T9/T10 (tab Hội viên): % KH đạt, dùng làm mốc so sánh T9/T10 cho Hội viên Tết
+  // Hội viên Doanh nhân T9/T10 (tab Hội viên): % KH đạt, dùng làm mốc so sánh T9/T10 cho Hội viên Masan
   try{ const byAS=new Map(); SS.forEach(o=>byAS.set(o.asm+'|'+clean(o.ss),o));
     HV10.rows.forEach(r=>{ if(HV_STALE&&r[7]>=3)return; const a=hvA(r[2]), sn=hvS(r[4]); const o=SS.get(K(a,sn))||byAS.get(a+'|'+clean(sn)); if(!o)return; const g=o.hv9; g.n++; g.dat+=r[11]; if(r[14]){g.n9++;g.dat9+=r[14][3];}});
   }catch(e){console.error('NV5 HV10',e);}
@@ -82,7 +82,7 @@ function compute(){
     // 3) LPPC Off +1 line/PC
     const lpO=o.pcOff?o.liOff/o.pcOff:0, Boff=o.soOff/d*k*rem;
     o.n3={lp:lpO,ds:lpO?Boff*(par('lpAdd')/lpO)*par('lpe')/100:0};
-    // 4) Hội viên Tết đạt 70%
+    // 4) Hội viên Masan đạt 70%
     const h=o.hv; h.need=Math.max(0,Math.ceil(par('hvT')/100*h.n)-h.auto); h.L.sort((p,q)=>p.gap-q.gap); h.pick=h.L.slice(0,h.need); h.inc=h.pick.reduce((t,q)=>t+q.gap,0);
     // 5) Combo Off
     const c=o.cb; c.auto=c.nhan; c.more=Math.max(0,Math.ceil(par('cbT')/100*c.n)-Math.round(c.auto)); c.ds=c.more*cbVal*cmbP;
@@ -102,7 +102,7 @@ function rollup(arr){
 const NTF=()=>false, EST=()=>F.oo!=='all'||F.vip!=='all';
 const sc=a=>F.asm!=='all'?a===F.asm:(S.asm==='all'||a===S.asm);
 const FLT_NOTE=()=>{const m=[F.oo==='OFF'?'kênh Off Premise':F.oo==='ON'?'kênh On Premise':'',F.vip!=='all'?'nhóm '+F.vip:''].filter(Boolean); if(!m.length&&!(typeof MEAT!=='undefined'&&MEAT==='excl')&&F.asm==='all')return '';
-  return `<div class="pnote" style="margin:8px 0;padding:8px 10px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px">Đang lọc${m.length?' <b>'+m.join(' · ')+'</b>':''}${F.asm!=='all'?' · ASM <b>'+esc(X().lab(F.asm))+'</b>':''}${(typeof MEAT!=='undefined'&&MEAT==='excl')?' · không gồm Meat':''}. ASO, LPPC và hiệu suất PC/Call plan theo bộ lọc; Hội viên Tết và Combo luôn tính toàn bộ KH; Chỉ tiêu SO lấy đúng theo file (chỉ có cấp SS, không tách kênh/nhóm KH) nên SO, dự kiến giữ đà và GAP luôn tính trên toàn kênh.</div>`;};
+  return `<div class="pnote" style="margin:8px 0;padding:8px 10px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px">Đang lọc${m.length?' <b>'+m.join(' · ')+'</b>':''}${F.asm!=='all'?' · ASM <b>'+esc(X().lab(F.asm))+'</b>':''}${(typeof MEAT!=='undefined'&&MEAT==='excl')?' · không gồm Meat':''}. ASO, LPPC và hiệu suất PC/Call plan theo bộ lọc; Hội viên Masan và Combo luôn tính toàn bộ KH; Chỉ tiêu SO lấy đúng theo file (chỉ có cấp SS, không tách kênh/nhóm KH) nên SO, dự kiến giữ đà và GAP luôn tính trên toàn kênh.</div>`;};
 const T=(h,rows)=>`<div style="overflow-x:auto"><table class="t8asmtbl" style="font-size:14px"><thead><tr>${h}</tr></thead><tbody>${rows}</tbody></table></div>`;
 /* ---------- bảng mục tiêu ---------- */
 const WDM=m=>{try{return WORKDAYS[m]||26;}catch(e){return 26;}};
@@ -128,10 +128,10 @@ const METS={
   v:L=>[dv(sum(L,o=>o.t9.offLi),sum(L,o=>o.t9.offPc)),dv(sum(L,o=>o.t10.offLi),sum(L,o=>o.t10.offPc)),dv(sum(L,o=>o.liOff),sum(L,o=>o.pcOff))],
   need:L=>{const a=dv(sum(L,o=>o.liOff),sum(L,o=>o.pcOff));return a==null?'—':'→ '+nf(a+par('lpAdd'),2)+' line/PC';},so:L=>sum(L,o=>o.n3.ds),
   what:'LPPC Off = số line / số đơn kênh Off. Mục tiêu mỗi SS tăng thêm '+'${LPA}'+' line/PC so với T11 hiện tại; SO thêm = SO Off còn lại × (line thêm ÷ LPPC) × '+'${LPE}'+'% (line thêm là ngành yếu nên nhỏ hơn bình quân).'},
- hv:{t:'Hội viên Tết 70%',f:fPct,tg:()=>par('hvT')/100,
+ hv:{t:'Hội viên Masan 70%',f:fPct,tg:()=>par('hvT')/100,
   v:L=>[dv(sum(L,o=>o.hv9.dat9),sum(L,o=>o.hv9.n9)),dv(sum(L,o=>o.hv9.dat),sum(L,o=>o.hv9.n)),dv(sum(L,o=>o.hv.m1),sum(L,o=>o.hv.n))],mark:'†',
   need:L=>nf(sum(L,o=>o.hv.need),0)+' KH thêm · tự đạt ~'+pc(sum(L,o=>o.hv.auto),sum(L,o=>o.hv.n),0),so:L=>sum(L,o=>o.hv.inc),
-  what:'Mẫu số = toàn bộ KH hội viên ở tab Hội viên Tết (VIP + Đại sứ); mục tiêu = 70% số KH đó đạt DS ≥ 95% chỉ tiêu nền (NV1). T11 hiện tại là % KH đã đạt đến '+'${HV}'+'; "tự đạt" là % KH dự kiến đạt nếu giữ đà. Cần thêm = số KH phải kéo để đủ mục tiêu, chọn KH gần đạt nhất trước; SO thêm = DS còn thiếu của các KH đó so với giữ đà. Chưa xét NV2 (đủ nhãn trọng điểm) để nhận thưởng.'},
+  what:'Mẫu số = toàn bộ KH hội viên ở tab Hội viên Masan (VIP + Đại sứ); mục tiêu = 70% số KH đó đạt DS ≥ 95% chỉ tiêu nền (NV1). T11 hiện tại là % KH đã đạt đến '+'${HV}'+'; "tự đạt" là % KH dự kiến đạt nếu giữ đà. Cần thêm = số KH phải kéo để đủ mục tiêu, chọn KH gần đạt nhất trước; SO thêm = DS còn thiếu của các KH đó so với giữ đà. Chưa xét NV2 (đủ nhãn trọng điểm) để nhận thưởng.'},
  cb:{t:'Combo Off 70%',f:fPct,tg:()=>par('cbT')/100,
   v:L=>[null,null,dv(sum(L,o=>o.cb.nhan),sum(L,o=>o.cb.n))],na:'CT mới T11',
   need:L=>nf(sum(L,o=>o.cb.more),0)+' KH thêm · tự đạt ~'+pc(sum(L,o=>o.cb.auto),sum(L,o=>o.cb.n),0),so:L=>sum(L,o=>o.cb.ds),
@@ -172,16 +172,16 @@ function blockGoals(C){
   const r=rollup(L);
   const tot=`<tr class="tot" style="font-weight:700"><td style="text-align:left">Cộng 7 mục tiêu (sau chồng lấn ${nf(par('ov'),0)}%)</td><td colspan="8"></td><td>+${ty(r.core)}</td><td></td></tr>`;
   const h=`<th style="${THL}">Mục tiêu T11</th><th style="${TH}">Thực đạt T9</th><th style="${TH}">Thực đạt T10 (cả tháng)</th><th style="${TH}">T11 MTD đến ${T11_META.last_date}</th><th style="${TH}">Mục tiêu T11</th><th style="${TH}">Chênh T11 MTD</th><th style="${TH}">Phải tăng vs T10</th><th style="${TH}">Phải tăng vs T9</th><th style="${TH}">Cần thêm để đạt</th><th style="${TH}">SO thêm (tỷ)</th><th style="${TH}">Khả thi</th>`;
-  return T(h,rows+tot)+`<div class="pnote" style="margin-top:6px">* PC/Call plan T9, T10 là <b>ước tính</b>: call plan = call plan/ĐDKD/ngày của T11 × số ĐDKD × ngày công tháng đó (chưa có lịch ghé T9–T10). † Hội viên T9, T10 là % KH đạt Hội viên Doanh nhân (tab Hội viên), T11 là % KH đạt NV1 Hội viên Tết: cùng ý nghĩa KH đạt, khác chương trình. Combo bắt đầu từ T11 nên chưa có T9, T10. SO thêm của từng dòng là tiềm năng riêng lẻ (chưa trừ chồng lấn). <b>Khả thi</b> = so mục tiêu với mức cao nhất đã đạt ở T9–T10 (cả tháng): <b>Cao</b> đã từng đạt mức này; <b>Khá</b> cần tăng thêm ≤5 pp (LPPC ≤0,15 line); <b>Khó</b> ≤10 pp (LPPC ≤0,30); <b>Rất khó</b> trên mức đó. Combo chưa có T9–T10 nên so với T11 MTD. Chọn từng mục tiêu ở mục 5 để khoan ASM › NPP › SS.</div>`;
+  return T(h,rows+tot)+`<div class="pnote" style="margin-top:6px">* PC/Call plan T9, T10 là <b>ước tính</b>: call plan = call plan/ĐDKD/ngày của T11 × số ĐDKD × ngày công tháng đó (chưa có lịch ghé T9–T10). † Hội viên T9, T10 là % KH đạt Hội viên Doanh nhân (tab Hội viên), T11 là % KH đạt NV1 Hội viên Masan: cùng ý nghĩa KH đạt, khác chương trình. Combo bắt đầu từ T11 nên chưa có T9, T10. SO thêm của từng dòng là tiềm năng riêng lẻ (chưa trừ chồng lấn). <b>Khả thi</b> = so mục tiêu với mức cao nhất đã đạt ở T9–T10 (cả tháng): <b>Cao</b> đã từng đạt mức này; <b>Khá</b> cần tăng thêm ≤5 pp (LPPC ≤0,15 line); <b>Khó</b> ≤10 pp (LPPC ≤0,30); <b>Rất khó</b> trên mức đó. Combo chưa có T9–T10 nên so với T11 MTD. Chọn từng mục tiêu ở mục 5 để khoan ASM › NPP › SS.</div>`;
 }
-const H1=`<th style="${THL}">Phạm vi</th><th style="${TH}">Chỉ tiêu (tỷ)</th><th style="${TH}">%Đạt MTD</th><th style="${TH}">Giữ đà (tỷ)</th><th style="${TH}">GAP (tỷ)</th><th style="${TH}">ASO Off+On (tỷ)</th><th style="${TH}">PC/Call plan (tỷ)</th><th style="${TH}">LPPC Off (tỷ)</th><th style="${TH}">Hội viên Tết (tỷ)</th><th style="${TH}">Combo Off (tỷ)</th><th style="${TH}">Cộng sau chồng lấn (tỷ)</th><th style="${TH}">% lấp GAP</th>`;
+const H1=`<th style="${THL}">Phạm vi</th><th style="${TH}">Chỉ tiêu (tỷ)</th><th style="${TH}">%Đạt MTD</th><th style="${TH}">Giữ đà (tỷ)</th><th style="${TH}">GAP (tỷ)</th><th style="${TH}">ASO Off+On (tỷ)</th><th style="${TH}">PC/Call plan (tỷ)</th><th style="${TH}">LPPC Off (tỷ)</th><th style="${TH}">Hội viên Masan (tỷ)</th><th style="${TH}">Combo Off (tỷ)</th><th style="${TH}">Cộng sau chồng lấn (tỷ)</th><th style="${TH}">% lấp GAP</th>`;
 function lines(arr){
   return arr.map(([name,L,isT])=>{const r=rollup(L), gap=r.tg-r.fc, cov=gap>0?r.core/gap:null;
     return `<tr${isT?' class="tot"':''}><td style="text-align:left;white-space:nowrap">${esc(name)}</td><td>${ty(r.tg)}</td><td>${pc(r.so,r.tg)}</td><td>${ty(r.fc)}</td><td><b>${NTF()?'—':gap>0?ty(gap):'Đủ'}</b></td><td>+${ty(r.aso)}</td><td>+${ty(r.hs)}</td><td>+${ty(r.lp)}</td><td>+${ty(r.hv)}</td><td>+${ty(r.cb)}</td><td><b>+${ty(r.core)}</b></td><td style="${cov==null?'':stc(cov)};font-weight:700">${cov==null?'—':cov>5?'>500%':nf(cov*100,0)+'%'}</td></tr>`;}).join('');
 }
 function blockAsm(C){
   const A=X().ASMS_(), L=C.list;
-  return T(H1,lines(A.map(a=>[X().lab(a),L.filter(o=>o.asm===a)]).concat([['TOÀN MIỀN',L,true]])))+`<div class="pnote" style="margin-top:6px">% lấp GAP = SO thêm sau chồng lấn ÷ GAP. Xanh ≥100%, vàng 80–99%, đỏ dưới 80%. Hội viên Tết thường là khoản lớn nhất vì mục tiêu 70% KH đạt rất xa mức hiện tại, nên cần xem cột thực thi trước khi cam kết.</div>`;
+  return T(H1,lines(A.map(a=>[X().lab(a),L.filter(o=>o.asm===a)]).concat([['TOÀN MIỀN',L,true]])))+`<div class="pnote" style="margin-top:6px">% lấp GAP = SO thêm sau chồng lấn ÷ GAP. Xanh ≥100%, vàng 80–99%, đỏ dưới 80%. Hội viên Masan thường là khoản lớn nhất vì mục tiêu 70% KH đạt rất xa mức hiện tại, nên cần xem cột thực thi trước khi cam kết.</div>`;
 }
 function blockTarget(C){
   const m=METS[S.m]||METS.aso;
@@ -216,7 +216,7 @@ function actions(o,C){
   if(o.n2.exO>0)A.push([o.n2.dsO,`PC/Call plan Off từ <b>${pc(o.hs.O.pc,o.hs.O.cp,1)}</b> lên ${nf(par('hsO'),0)}%: thêm <b>${nf(o.n2.exO,0)}</b> đơn (${nf(o.n2.exO/srN/rem,1)} đơn/ĐDKD/ngày) bằng cách ghé đủ KH trong lịch`]);
   if(o.n2.exN>0)A.push([o.n2.dsN,`PC/Call plan On từ <b>${pc(o.hs.N.pc,o.hs.N.cp,1)}</b> lên ${nf(par('hsN'),0)}%: thêm <b>${nf(o.n2.exN,0)}</b> đơn kênh On`]);
   if(o.n3.ds>0)A.push([o.n3.ds,`LPPC Off từ <b>${nf(o.n3.lp,2)}</b> lên <b>${nf(o.n3.lp+par('lpAdd'),2)}</b>: mỗi đơn Off chào thêm ${nf(par('lpAdd'),0)} line ngành yếu`]);
-  if(hvN>0)A.push([o.hv.inc,`Hội viên Tết: kéo <b>${nf(hvN,0)}</b> KH đạt NV1 (hiện ${pc(o.hv.m1,o.hv.n,0)}, tự đạt ~${pc(o.hv.auto,o.hv.n,0)}, mục tiêu ${nf(par('hvT'),0)}%), ưu tiên KH thiếu ít nhất`]);
+  if(hvN>0)A.push([o.hv.inc,`Hội viên Masan: kéo <b>${nf(hvN,0)}</b> KH đạt NV1 (hiện ${pc(o.hv.m1,o.hv.n,0)}, tự đạt ~${pc(o.hv.auto,o.hv.n,0)}, mục tiêu ${nf(par('hvT'),0)}%), ưu tiên KH thiếu ít nhất`]);
   if(o.cb.more>0)A.push([o.cb.ds,`Combo Off: thêm <b>${nf(o.cb.more,0)}</b> KH nhận combo để lên ${nf(par('cbT'),0)}% KH áp dụng (hiện ${pc(o.cb.nhan,o.cb.n,0)}, tự đạt ~${pc(o.cb.auto,o.cb.n,0)})`]);
   return A.sort((p,q)=>q[0]-p[0]);
 }
@@ -254,7 +254,7 @@ function blockT12(C){
    ['ASO Off · On',`≥ ${nf(par12('aso'),0)}% · ${nf(par12('on'),0)}%`,'Giữ danh sách KH mới mở T11; gọi lại KH rơi tuần 1','Rà KH không đơn 2 tuần liên tiếp, đổi ĐDKD kèm'],
    ['PC/Call plan Off · On',`≥ ${nf(par12('hsO'),0)}% · ${nf(par12('hsN'),0)}%`,'Báo hiệu suất từng ĐDKD hằng ngày; ĐDKD dưới 60% có SS kèm','Cố định lịch ghé theo MCP, giảm KH bỏ lịch'],
    ['LPPC Off',`T11 chốt + ${nf(par12('lpAdd'),1)} line/PC`,'Chào đủ bộ ngành yếu theo checklist Tết','Gắn thưởng line mới cho ĐDKD'],
-   ['Hội viên Tết',`≥ ${nf(par12('hvT'),0)}% KH đạt NV1`,'Mở theo dõi NV2 (nhãn trọng điểm) cho KH đạt NV1','Chốt danh sách KH đạt thưởng cuối kỳ, bổ sung nhãn thiếu'],
+   ['Hội viên Masan',`≥ ${nf(par12('hvT'),0)}% KH đạt NV1`,'Mở theo dõi NV2 (nhãn trọng điểm) cho KH đạt NV1','Chốt danh sách KH đạt thưởng cuối kỳ, bổ sung nhãn thiếu'],
    ['Combo Off',`≥ ${nf(par12('cbT'),0)}% KH áp dụng nhận combo`,'Đẩy combo cho KH chưa có đơn combo','Đánh giá lại KH nhận combo, giữ nhóm đã nhận']];
   const h2=`<th style="${THL}">Mục tiêu</th><th style="${TH}">Chuẩn giữ T12 (đề xuất)</th><th style="${THL}">Tuần 1–2/12</th><th style="${THL}">Tuần 3–4/12</th>`;
   return T(h1,rows)+`<div class="pnote" style="margin:6px 0 10px">AP T12 lấy từ chỉ tiêu AP Quý 4 trong dashboard (E/HE/O). SO/ngày cần = E ÷ ${wd12} ngày công T12; SO/ngày T11 cam kết = (giữ đà + 7 mục tiêu × thực thi ${nf(C.hc*100,0)}%) ÷ ${C.D} ngày công. Cột tăng: đỏ trên 15%, vàng 0–15%, xanh khi T11 cam kết đã vượt mức cần.</div>`+
@@ -262,7 +262,7 @@ function blockT12(C){
 }
 function blockGoalsSet(C){
   const L=C.list.filter(o=>sc(o.asm)), U={aso:'%',on:'%',hsO:'%',hsN:'%',lpAdd:'line/PC',hvT:'%',cbT:'%'};
-  const rows=[['aso','ASO Off','aso','% KH Off có đơn / MCP Off'],['on','ASO On','on','% KH On có đơn / MCP On'],['hsO','PC/Call plan Off','hsO','Số đơn / KH trong call plan, kênh Off'],['hsN','PC/Call plan On','hsN','Số đơn / KH trong call plan, kênh On'],['lpAdd','LPPC total MCH kênh Off tăng','lp','Số line / đơn, thêm so với hiện tại'],['hvT','KH đạt Hội viên Tết','hv','KH đạt NV1 (DS ≥ 95% nền) / tổng KH hội viên (tab Hội viên Tết)'],['cbT','KH active đơn Combo kênh Off','cb','KH đã nhận combo / KH áp dụng combo Off (tab Combo)']];
+  const rows=[['aso','ASO Off','aso','% KH Off có đơn / MCP Off'],['on','ASO On','on','% KH On có đơn / MCP On'],['hsO','PC/Call plan Off','hsO','Số đơn / KH trong call plan, kênh Off'],['hsN','PC/Call plan On','hsN','Số đơn / KH trong call plan, kênh On'],['lpAdd','LPPC total MCH kênh Off tăng','lp','Số line / đơn, thêm so với hiện tại'],['hvT','KH đạt Hội viên Masan','hv','KH đạt NV1 (DS ≥ 95% nền) / tổng KH hội viên (tab Hội viên Masan)'],['cbT','KH active đơn Combo kênh Off','cb','KH đã nhận combo / KH áp dụng combo Off (tab Combo)']];
   const cur=k=>{const m=METS[k]; const v=m.v(L,C)[2]; return m.f(v);};
   const h=`<th style="${THL}">Mục tiêu</th><th style="${TH}">Đơn vị</th><th style="${TH}">Mục tiêu T11</th><th style="${TH}">Mục tiêu T12</th><th style="${TH}">T11 MTD đến ${T11_META.last_date}</th><th style="${THL}">Cách tính</th>`;
   const rt=rollup(L), ap0=(()=>{let e=0; APQ.forEach(r=>{ if(S.asm!=='all'&&r[0]!==S.asm)return; e+=r[5][2];}); return e;})();

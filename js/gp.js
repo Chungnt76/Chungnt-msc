@@ -228,7 +228,7 @@ function plans(c,hv,cb,cat,nb,g){
     const gA=gp11local(a), h=hvLocal(a);
     const lines=[...top,
       `Quầy rơi: thăm hoặc gọi lại ${nf(gA.drop,0)} quầy (SO kỳ trước ${ty(gA.dropSO)} tỷ) trong 5 ngày công đầu, bình quân ${nf(gA.drop/srn/5,1)} quầy/SR/ngày, theo danh sách ở khối 4.`,
-      `Hội viên: SS chốt ${nf(h.sap,0)} KH sắp đạt NV1 (còn thiếu ${nf(h.sapGap/1e6,0)} triệu) và ${nf(h.nv1x,0)} KH đạt NV1 chưa đạt NV2, theo danh sách ở tab Hội viên Tết.`];
+      `Hội viên: SS chốt ${nf(h.sap,0)} KH sắp đạt NV1 (còn thiếu ${nf(h.sapGap/1e6,0)} triệu) và ${nf(h.nv1x,0)} KH đạt NV1 chưa đạt NV2, theo danh sách ở tab Hội viên Masan.`];
     const L=ladderOf(a);
     out.push(['asm'+i,lab(a),lines.join('\n'),'ASM '+(SHORT[a]||a)+' · SS · SR',`Khả thi thêm ${ty(L.adj)} tỷ (${pc(L.fc,L.c.tg)} → ${pc(L.scen,L.c.tg)}); còn thiếu ${ty(Math.max(0,L.gap))} tỷ cần quyết định riêng`,'Chốt việc 15/11 · kiểm tra 21/11 và 28/11']);
   });

@@ -1,4 +1,4 @@
-/* Tab HỘI VIÊN TẾT T11 — bố cục giống tab Hội viên KPI Studio (Team SS Pháp), dữ liệu toàn Miền Trung
+/* Tab HỘI VIÊN MASAN T11 — bố cục giống tab Hội viên KPI Studio (Team SS Pháp), dữ liệu toàn Miền Trung
    Nguồn: data/HVT11.js (file PERFORMANCE CHI TIẾT THEO NHÃN HÀNG (HỘI VIÊN) · MBS TẾT 2027)
    1 dòng KH: [sri, mã KH, tên, loại(0 VIP/1 VIP Đại sứ), đơn chờ, DS (cột L newsale), chỉ tiêu nền (cột Q), QualifiedLevel, point, reward, Chanté, Chinsu, Kokomi, Nam Ngư (cột J SALE2), type(0 Lẻ/1 VIP3/2 VIP5/3 VIP Sỉ)]
    NV1 = DS cột L ≥ 95% chỉ tiêu nền (M1 ≥95%, M2 ≥100%, M3 ≥105%)
@@ -89,7 +89,7 @@ function table1(T){
     if(n.leaf){const op=S.det.has(n.code);h+=`<tr class="rep${d?' l'+Math.min(3,d):''}" data-hv-det="${esc(n.code)}"><td class="nm">${op?'▾':'▸'} ${esc(n.name)}</td>${cells(n.L)}</tr>`+(op?`<tr><td colspan="30" class="dtd">${detail(n.code,n.L)}</td></tr>`:'');return;}
     const op=S.open.has(n.path);h+=`<tr class="${d===0?'team':'rep l'+d}" data-hv-t="${esc(n.path)}"><td class="nm">${op?'▾':'▸'} ${d?LVN[n.lv]:''}${esc(n.name)} <small>(${N0(new Set(n.L.map(x=>x.o.code)).size)})</small></td>${cells(n.L)}</tr>`;if(op)walk(n.kids,d+1);});
   walk(tree(T),0);
-  return `<div class="sec"><b>1</b>THEO ASM / NPP / SS / ĐDKD</div><div class="ttl">Hội viên Tết theo ASM / NPP / SS / ĐDKD<small>(Triệu, sau chiết khấu)</small></div>
+  return `<div class="sec"><b>1</b>THEO ASM / NPP / SS / ĐDKD</div><div class="ttl">Hội viên Masan theo ASM / NPP / SS / ĐDKD<small>(Triệu, sau chiết khấu)</small></div>
   <div class="tools"><button class="btn" data-hv-all="1">Mở hết ĐDKD</button><button class="btn" data-hv-all="0">Thu gọn</button><button class="btn dark" data-hv-shot="hv-s1">📷 Chụp ảnh bảng</button></div>
   <div class="wrap" id="hv-s1"><table><thead><tr><th rowspan="2" class="g5" style="text-align:left">ASM / NPP / SS / ĐDKD</th><th colspan="3" class="g1">Khách hàng hội viên</th><th colspan="4" class="g2">Doanh số so với chỉ tiêu nền</th><th colspan="3" class="g3">Số KH theo mức đạt</th><th class="g4">VIP Đại sứ</th><th rowspan="2" class="g5 winh">🏆 KH ĐÃ<br>ĐẠT THƯỞNG</th><th colspan="4" class="g1">Phân loại KH (Type)</th><th colspan="3" class="g3">Nhiệm vụ</th><th colspan="2" class="g2">Thưởng &amp; nhịp</th></tr><tr><th class="s1">Tổng KH</th><th class="s1">Đã mua</th><th class="s1">% mua</th><th class="s2">CT nền</th><th class="s2">Thực hiện</th><th class="s2">%TH</th><th class="s2">Còn thiếu đến 105%</th><th class="s3">≥95% (M1)</th><th class="s3">≥100% (M2)</th><th class="s3">≥105% (M3)</th><th class="s4">Đủ 4 nhãn ≥150k</th><th class="s1">VIP3</th><th class="s1">VIP5</th><th class="s1">VIP Sỉ</th><th class="s1">Lẻ</th><th class="s3">Đạt NV1 (DS)</th><th class="s3">Đạt NV2 (nhãn)</th><th class="s3">NV1 đạt – NV2 chưa</th><th class="s2">Thưởng ước tính (đ)</th><th class="s2">Bám nhịp</th></tr></thead><tbody>${h}</tbody></table></div>
   <div class="note">Thực hiện = ${(HVT11.meta&&HVT11.meta.nobrand)?'DS thực hiện (trừ Canceled &amp; Pending)':'DS cột L (newsale)'} · %TH so với chỉ tiêu nền; tiến độ thời gian ${P1(WD,WT)} (${WD}/${WT} ngày). Mức đạt NV1: M1 ≥95%, M2 ≥100%, M3 ≥105% — <b>mục tiêu theo dõi là Mức 3 (105%)</b>. NV2 theo cột J (SALE2): VIP Đại sứ đủ 4 nhãn Chanté, Chinsu, Kokomi, Nam Ngư mỗi nhãn ≥150.000đ · VIP tổng 4 nhãn ≥500.000đ. KH đủ ĐK xét thưởng = đạt cả NV1 và NV2 (khớp QualifiedLevel của hệ thống). Thưởng ước tính = DS × 1,2% / 1,5% / 2,0% theo M1/M2/M3. Bám nhịp = KH đã mua có %TH ≥ 70% tiến độ thời gian. Bấm vào ĐDKD để xem từng cửa hàng.</div>`;
@@ -97,7 +97,7 @@ function table1(T){
 
 /* ---------- 2. Theo nhãn hàng ---------- */
 function table2(T){
-  if(T.length&&T[0].nb)return `<div class="sec o"><b>2</b>THEO NHÃN HÀNG</div><div class="note">File data CT Hội viên Tết đến ${esc(AS)} là bảng tổng hợp theo KH, <b>không tách doanh số theo nhãn</b> nên bảng này tạm ẩn. Cần file PERFORMANCE CHI TIẾT THEO NHÃN HÀNG mới để cập nhật. Số KH đủ 4 nhãn (Đại sứ) và tổng 4 nhãn (VIP) vẫn lấy từ file.</div>`;
+  if(T.length&&T[0].nb)return `<div class="sec o"><b>2</b>THEO NHÃN HÀNG</div><div class="note">File data CT Hội viên Masan đến ${esc(AS)} là bảng tổng hợp theo KH, <b>không tách doanh số theo nhãn</b> nên bảng này tạm ẩn. Cần file PERFORMANCE CHI TIẾT THEO NHÃN HÀNG mới để cập nhật. Số KH đủ 4 nhãn (Đại sứ) và tổng 4 nhãn (VIP) vẫn lấy từ file.</div>`;
   const calc=(L,k)=>{const v=L.map(h=>k===4?h.oth:h.b[k]||0);return {ds:v.reduce((a,b)=>a+b,0),n:v.filter(x=>x>0).length,k:v.filter(x=>x>=NVB).length};};
   const grp=[['VIP',T.filter(h=>!h.isDs)],['VIP Đại sứ',T.filter(h=>h.isDs)],['Tổng',T]];
   return `<div class="sec o"><b>2</b>THEO NHÃN HÀNG</div><div class="ttl">Doanh số hội viên theo nhãn hàng<small>(Triệu, sau chiết khấu · ${esc(scopeLabel())})</small></div>
@@ -124,7 +124,7 @@ function table3(T){
 
 function render(){
   const root=$('hvv11'), y=window.scrollY, T=K.filter(h=>h.o&&inScope(h.o)), tb=(k,t)=>`<button class="btn ${S.tab===k?'on':''}" data-hv-tab="${k}">${t}</button>`;
-  root.innerHTML=`<div class="h1">Hội viên Tết 2027 – Tháng ${MY.m}/${MY.y}</div><div class="sub">Doanh số theo ${(HVT11.meta&&HVT11.meta.nobrand)?'file data CT Hội viên Tết (tổng hợp theo KH)':'file PERFORMANCE CHI TIẾT THEO NHÃN HÀNG (MBS TẾT 2027)'} đến ${esc(AS)} · ${esc(scopeLabel())} · tiến độ thời gian ${P1(WD,WT)}</div>${filterHtml()}
+  root.innerHTML=`<div class="h1">Hội viên Masan – Tháng ${MY.m}/${MY.y}</div><div class="sub">Doanh số theo ${(HVT11.meta&&HVT11.meta.nobrand)?'file data CT Hội viên Masan (tổng hợp theo KH)':'file PERFORMANCE CHI TIẾT THEO NHÃN HÀNG (MBS TẾT 2027)'} đến ${esc(AS)} · ${esc(scopeLabel())} · tiến độ thời gian ${P1(WD,WT)}</div>${filterHtml()}
   ${topCards(T)}${grpCards('VIP','',T.filter(h=>!h.isDs),false)}${grpCards('VIP ĐẠI SỨ','o',T.filter(h=>h.isDs),true)}
   <div class="tools">${tb('all','Tất cả')}${tb('tbl','① Theo ASM / ĐDKD')}${tb('brand','② Theo nhãn hàng')}${tb('nv2','③ Đạt NV1 – chưa NV2')}</div>
   ${S.tab==='all'||S.tab==='nv2'?table3(T):''}${S.tab==='all'||S.tab==='tbl'?table1(T):''}${S.tab==='all'||S.tab==='brand'?table2(T):''}`;

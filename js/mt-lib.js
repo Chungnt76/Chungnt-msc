@@ -1,4 +1,4 @@
-/* MT-LIB — dựng lại dữ liệu 3 tab (Combo · Hội viên Tết · Tăng doanh số) từ file Excel xuất Power BI.
+/* MT-LIB — dựng lại dữ liệu 3 tab (Combo · Hội viên Masan · Tăng doanh số) từ file Excel xuất Power BI.
    Chạy được trong trình duyệt (nút "Nạp file") và trong Node (update.js cho Claude).
    Đầu vào mỗi hàm: aoa = mảng dòng của sheet đầu tiên (dòng 0 = tiêu đề), đọc bằng SheetJS với raw:true (ngày là số serial Excel).
    ctx = {CBT11, COMBO11, HVT11, TDS11} hiện có (để giữ phân cấp ASM/NPP/SS và loại KH VIP3/VIP5/Sỉ/Lẻ). */
@@ -113,7 +113,7 @@ function buildHV2(aoa,ctx,asof){
     const m4=String(r[c.n4]||'').match(/(\d)\s*\/\s*4/);
     rows.push([si.get(key),kh,String(r[c.khn]||''),dai,Math.round(pe),Math.round(ds),Math.round(num(r[c.base])),num(r[c.ql]),Math.round(num(r[c.pt])),Math.round(num(r[c.rw])),0,0,0,0,vc.get(kh)||0,dai&&m4?+m4[1]:-1,dai?0:Math.round(pn(r[c.s4]))]);}
   const m=(ym.match(/(\d{1,2})\/(\d{4})/)||[]);const mo=+m[1]||11,yr=+m[2]||2026;const d=asof?+String(asof).split('/')[0]:null;
-  const HVT11={meta:Object.assign({asof:asof||null,y:yr,m:mo,nobrand:true,src:'data CT Hội viên Tết (tổng hợp theo KH) · T'+mo+'/'+yr,cols:'sr,code,name,type,pend(=TH trừ Canceled&Pending − Paid),ds(=TH trừ Canceled&Pending),base,ql,pt,rw(tiền thưởng dự kiến),0,0,0,0,vipclass,n_nhãn_đạt(Đại sứ),tổng4nhãn(VIP)'},d?cal(yr,mo,d):{}),sr,rows};
+  const HVT11={meta:Object.assign({asof:asof||null,y:yr,m:mo,nobrand:true,src:'data CT Hội viên Masan (tổng hợp theo KH) · T'+mo+'/'+yr,cols:'sr,code,name,type,pend(=TH trừ Canceled&Pending − Paid),ds(=TH trừ Canceled&Pending),base,ql,pt,rw(tiền thưởng dự kiến),0,0,0,0,vipclass,n_nhãn_đạt(Đại sứ),tổng4nhãn(VIP)'},d?cal(yr,mo,d):{}),sr,rows};
   return {HVT11,info:`Hội viên (tổng hợp): ${rows.length.toLocaleString('vi-VN')} KH${asof?', đến '+asof:''} · không có DS theo nhãn`};
 }
 
