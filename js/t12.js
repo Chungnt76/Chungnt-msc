@@ -15,7 +15,7 @@ var TAB={
  ap:[['Chỉ tiêu AP Quý 4 (E · HE · O) — đã có chỉ tiêu tháng 12','Thực hiện T12 lấy từ RAW_DATA SO'],'so'],
  spt:[['File chương trình Sản phẩm tập trung T12','KH áp dụng, ngưỡng, thưởng'],'so'],
  tb:[['File chương trình Trưng bày T12','KH tham gia, hình chụp, thưởng'],'so'],
- hvt:[['Hội viên Masan — file Power BI tổng hợp theo KH (PERFORMANCE / data hội viên)','Chỉ tiêu nền, DS thực hiện, NV1/NV2, thưởng']],
+ hvt:[['PERFORMANCE chi tiết theo nhãn hàng – Hội viên Masan','Chỉ tiêu nền, DS theo 5 nhãn, mức đạt 1–3, điểm thưởng','hv']],
  combo:[['PROMOTION – OUTLET DETAIL (Combo)','Đơn combo theo KH × ngày × chương trình']],
  tds:[['Data Tăng doanh số (SM UID · Detail Scheme · Chỉ tiêu doanh số)','4 chương trình: Mì, Chanté, Cà phê, Bia']]
 };
@@ -77,7 +77,40 @@ function mcpHs(M){
   var r2=ks.map(function(k){var a=A[k],c=a.c/wd.length,q=a.p/n11,s=Object.keys(a.sr).length;return '<tr><td style="text-align:left"><b>'+M.A[k]+'</b></td><td '+TH+'>'+f0(q)+'</td><td '+TH+'><b>'+f0(c)+'</b></td><td '+TH+'>'+dl(c,q)+'</td><td '+TH+'>'+s+'</td><td '+TH+'>'+(c/s).toFixed(1)+'</td></tr>';}).join('');
   h+='<h3>Call plan bình quân/ngày làm việc theo ASM</h3>'+tbl('<th '+THL+'>ASM</th><th '+TH+'>T11 ('+n11+' ngày)</th><th '+TH+'>T12 ('+wd.length+' ngày)</th><th '+TH+'>Δ</th><th '+TH+'>ĐDKD</th><th '+TH+'>Call plan/ĐDKD</th>',r2);
   return h+'<p style="color:var(--muted);font-size:12.5px">Call plan = số KH có lịch viếng thăm ngày đó theo MCP (cờ T2–T7, F2 theo tuần chẵn/lẻ, F4 hằng tuần, F8 hai buổi/tuần), bỏ kênh Vãng lai — cùng quy tắc T11. PC và hiệu suất PC/Call plan sẽ có khi nạp SO tháng 12.</p>';}
-function mcpBlock(k){var M=mc();if(!M)return '';try{return k==='ov'?mcpOv(M):k==='on7'?mcpOn7(M):k==='hs'?mcpHs(M):'';}catch(e){console.error(e);return '';}}
+function hvBlock(){
+  if(typeof HVM12==='undefined')return '';
+  var R=HVM12.rows,SM=HVM12.sm,BR=HVM12.meta.brands,M=mc(),mp={};
+  if(M)M.R.forEach(function(r){mp[r[4]]=[r[0],r[1],r[2],r[3]];});
+  var tr=function(x){return f0(x/1e6);},pc=function(a,b){return b?f0(a/b*100)+'%':'–';};
+  function S(rows){var o={n:0,tg:0,base:0,tot:0,pt:0,l:[0,0,0,0],near:0};rows.forEach(function(r){o.n++;o.tg+=r[4];o.base+=r[5];o.tot+=r[6];o.pt+=r[9];o.l[r[8]]++;if(!r[8]&&r[5]&&r[6]/r[5]>=.8&&r[6]/r[5]<.95)o.near++;});return o;}
+  var T=S(R),cards=[['KH hội viên',f0(T.n),'Đã tham gia: '+f0(T.tg)+' ('+pc(T.tg,T.n)+')'],['DS Paid/Invoiced (tỷ)',f0(T.tot/1e9),'Chỉ tiêu nền: '+f0(T.base/1e9)+' tỷ · '+pc(T.tot,T.base)],['KH đạt mức 1 · 2 · 3',T.l[1]+' · '+T.l[2]+' · '+T.l[3],'Tổng '+f0(T.l[1]+T.l[2]+T.l[3])+' KH ('+pc(T.l[1]+T.l[2]+T.l[3],T.n)+')'],['Điểm thưởng dự kiến (tr)',tr(T.pt),'Trên DS tính thưởng '+tr(R.reduce(function(s,r){return s+r[10]},0))+' tr'],['KH gần đạt mức 1','≥80% – <95%',f0(T.near)+' KH cần đẩy']];
+  var h='<h3 style="color:var(--sky7)">✓ Hội viên Masan tháng 12 — đã có số liệu (MTD đến '+HVM12.meta.asof+')</h3><div class="ref">'+cards.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b><small>'+c[2]+'</small></div>';}).join('')+'</div>';
+  var hd='<th '+TH+'>KH</th><th '+TH+'>Đã tham gia</th><th '+TH+'>Chỉ tiêu nền (tr)</th><th '+TH+'>DS thực hiện (tr)</th><th '+TH+'>%Đạt</th><th '+TH+'>Mức 1</th><th '+TH+'>Mức 2</th><th '+TH+'>Mức 3</th><th '+TH+'>Điểm thưởng (tr)</th>';
+  var rw=function(nm,o,b){return '<tr'+(b?' style="font-weight:800;background:var(--chip)"':'')+'><td style="text-align:left">'+nm+'</td><td '+TH+'>'+f0(o.n)+'</td><td '+TH+'>'+f0(o.tg)+'</td><td '+TH+'>'+tr(o.base)+'</td><td '+TH+'>'+tr(o.tot)+'</td><td '+TH+'>'+pc(o.tot,o.base)+'</td><td '+TH+'>'+o.l[1]+'</td><td '+TH+'>'+o.l[2]+'</td><td '+TH+'>'+o.l[3]+'</td><td '+TH+'>'+tr(o.pt)+'</td></tr>';};
+  // theo ASM
+  var ga={};R.forEach(function(r){var m=mp[SM[r[0]][0]],k=m?M.A[m[0]]:'(chưa map ASM)';(ga[k]=ga[k]||[]).push(r);});
+  var ks=Object.keys(ga).sort(function(a,b){return S(ga[b]).tot-S(ga[a]).tot;});
+  h+='<h3>Hội viên Masan theo ASM</h3>'+tbl('<th '+THL+'>ASM</th>'+hd,ks.map(function(k){return rw('<b>'+k+'</b>',S(ga[k]));}).join('')+rw('Toàn Miền',T,1));
+  // theo loại KH
+  var gl=[[0,'VIP'],[1,'VIP Đại sứ']].map(function(x){return rw(x[1],S(R.filter(function(r){return r[3]===x[0]})));});
+  h+='<h3>Theo phân loại KH</h3>'+tbl('<th '+THL+'>Phân loại</th>'+hd,gl.join(''));
+  // theo nhãn
+  var bt='<th '+THL+'>Nhãn hàng</th><th '+TH+'>KH có mua</th><th '+TH+'>% KH</th><th '+TH+'>KH ≥150k</th><th '+TH+'>DS (tr)</th><th '+TH+'>% DS</th>';
+  var bs=BR.map(function(b,i){var n=0,n15=0,s=0;R.forEach(function(r){var v=r[11+i];if(v>0)n++;if(v>=150000)n15++;s+=v;});return [b,n,n15,s];});
+  var bsum=bs.reduce(function(a,x){return a+x[3]},0);
+  h+='<h3>Theo nhãn hàng (DS Paid/Invoiced)</h3>'+tbl(bt,bs.map(function(x){return '<tr><td style="text-align:left"><b>'+x[0]+'</b></td><td '+TH+'>'+f0(x[1])+'</td><td '+TH+'>'+pc(x[1],T.n)+'</td><td '+TH+'>'+f0(x[2])+'</td><td '+TH+'>'+tr(x[3])+'</td><td '+TH+'>'+pc(x[3],bsum)+'</td></tr>';}).join(''));
+  // KH gần đạt mức 1
+  var nr=R.filter(function(r){return !r[8]&&r[5]&&r[6]/r[5]>=.8&&r[6]/r[5]<.95;}).map(function(r){return {r:r,gap:r[5]*.95-r[6]};}).sort(function(a,b){return a.gap-b.gap;}).slice(0,30);
+  h+='<h3>Top 30 KH gần đạt mức 1 nhất (cần thêm DS để chạm 95% chỉ tiêu nền)</h3>'+tbl('<th '+THL+'>KH</th><th '+THL+'>ĐDKD</th><th '+TH+'>Chỉ tiêu nền</th><th '+TH+'>DS hiện tại</th><th '+TH+'>%Đạt</th><th '+TH+'>Cần thêm (đ)</th>',nr.map(function(x){var r=x.r;return '<tr><td style="text-align:left">'+r[2]+' <small style="color:var(--muted)">'+r[1]+'</small></td><td style="text-align:left">'+SM[r[0]][1]+'</td><td '+TH+'>'+f0(r[5])+'</td><td '+TH+'>'+f0(r[6])+'</td><td '+TH+'>'+pc(r[6],r[5])+'</td><td '+TH+'><b>'+f0(x.gap)+'</b></td></tr>';}).join(''));
+  // tree ASM > NPP > SS > ĐDKD
+  function lv(rows,i){var K=[function(r){var m=mp[SM[r[0]][0]];return m?m[0]:-1},function(r){var m=mp[SM[r[0]][0]];return m?m[1]:-1},function(r){var m=mp[SM[r[0]][0]];return m?m[2]:-1},function(r){return r[0]}],g={};rows.forEach(function(r){(g[K[i](r)]=g[K[i](r)]||[]).push(r);});
+    return Object.keys(g).sort(function(a,b){return S(g[b]).tot-S(g[a]).tot}).map(function(k){var rs=g[k],o=S(rs),nmv=i===0?(k<0?'(chưa map)':'<b>'+M.A[k]+'</b>'):i===1?(k<0?'–':M.P[k]):i===2?(k<0?'–':M.S[k].replace(/^[^-]*-/,'')):SM[k][1]+' <small style="color:var(--muted)">'+SM[k][0]+'</small>';
+      var row='display:flex;gap:6px;align-items:center;padding:5px 8px 5px '+(8+i*18)+'px;border-bottom:1px solid var(--line);font-size:13px';
+      var ln='<span style="flex:1">'+(i<3?'▸ ':'')+nmv+'</span><span style="width:60px;text-align:right">'+f0(o.n)+'</span><span style="width:78px;text-align:right">'+tr(o.base)+'</span><span style="width:78px;text-align:right"><b>'+tr(o.tot)+'</b></span><span style="width:58px;text-align:right">'+pc(o.tot,o.base)+'</span><span style="width:96px;text-align:right">'+o.l[1]+' · '+o.l[2]+' · '+o.l[3]+'</span><span style="width:78px;text-align:right">'+tr(o.pt)+'</span>';
+      return i===3?'<div style="'+row+'">'+ln+'</div>':'<details><summary style="cursor:pointer;list-style:none;'+row+'">'+ln+'</summary>'+lv(rs,i+1)+'</details>';}).join('');}
+  h+='<h3>Hội viên Masan theo ASM → NPP → SS → ĐDKD (Triệu · bấm để mở)</h3><div style="border:1px solid var(--line);border-radius:10px;overflow:hidden"><div style="display:flex;gap:6px;padding:7px 8px;background:var(--chip);font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted)"><span style="flex:1">ASM → NPP → SS → ĐDKD</span><span style="width:60px;text-align:right">KH</span><span style="width:78px;text-align:right">Chỉ tiêu nền</span><span style="width:78px;text-align:right">DS</span><span style="width:58px;text-align:right">%Đạt</span><span style="width:96px;text-align:right">Mức 1·2·3</span><span style="width:78px;text-align:right">Điểm thưởng</span></div>'+lv(R,0)+'</div>';
+  var ok95=R.filter(function(r){return !r[8]&&r[5]&&r[6]/r[5]>=.95}).length;return h+'<p style="color:var(--muted);font-size:12.5px"><b>'+f0(ok95)+' KH đã ≥95% chỉ tiêu nền nhưng chưa có mức</b> (file chưa tính — nhiều khả năng thiếu điều kiện nhãn hàng ≥150k). Nguồn: file PERFORMANCE chi tiết theo nhãn hàng (1 dòng = KH × nhãn). DS = Paid/Invoiced tích lũy; mức đạt & điểm thưởng lấy đúng cột trong file (mức 1 ≈ 95% chỉ tiêu nền). Cơ cấu T12 gồm 5 nhãn (Omachi, Vinacafe, Wake up 247, Bupnon TEA365, Others) và 3 mức, khác NV1/NV2 của T11.</p>';}
+function mcpBlock(k){if(k==='hvt'){try{return hvBlock();}catch(e){console.error(e);return '';}}var M=mc();if(!M)return '';try{return k==='ov'?mcpOv(M):k==='on7'?mcpOn7(M):k==='hs'?mcpHs(M):'';}catch(e){console.error(e);return '';}}
 function ready(f){if(document.getElementById('v3sticky')&&window.v2go&&document.getElementById('pgT11'))f();else setTimeout(function(){ready(f)},200);}
 ready(function(){
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -106,11 +139,11 @@ ready(function(){
     var secs=(SEC[k]||[]).slice(1).map(conv), src=[];
     (TAB[k]||['so']).forEach(function(x){if(x==='so')SRC.so.forEach(function(y){src.push(y)});else if(x==='tgt')SRC.tgt.forEach(function(y){src.push(y)});else if(x==='mcp')src.push(SRC.mcp);else src.push(x);});
     var seen={};src=src.filter(function(x){if(seen[x[0]])return false;seen[x[0]]=1;return true;});
-    var h='<div class="t12h"><h2>'+nm(k)+' · Tháng 12/2026</h2>'+((typeof MCP12!=='undefined'&&(TAB[k]||[]).indexOf('mcp')>=0)?'<span class="t12chip s">Đã nạp MCP T12 ('+MCP12.meta.asof+') · chờ SO / Target</span>':'<span class="t12chip">Chưa có data T12 — khung đã sẵn sàng</span>')+'<span class="t12chip s">Tháng 12: 27 ngày làm việc (trừ Chủ nhật 6·13·20·27)</span></div>';
-    var rf=ref(k);if(rf.length)h+='<h3>Tham chiếu Tháng 11 (đã chốt)</h3><div class="ref">'+rf.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>';}).join('')+'</div>';
+    var h='<div class="t12h"><h2>'+nm(k)+' · Tháng 12/2026</h2>'+((typeof MCP12!=='undefined'&&(TAB[k]||[]).indexOf('mcp')>=0)?'<span class="t12chip s">Đã nạp MCP T12 ('+MCP12.meta.asof+') · chờ SO / Target</span>':(k==='hvt'&&typeof HVM12!=='undefined')?'<span class="t12chip s">Đã nạp Hội viên Masan T12 · đến '+HVM12.meta.asof+'</span>':'<span class="t12chip">Chưa có data T12 — khung đã sẵn sàng</span>')+'<span class="t12chip s">Tháng 12: 27 ngày làm việc (trừ Chủ nhật 6·13·20·27)</span></div>';
+    var rf=k==='hvt'&&typeof HVM12!=='undefined'?[]:ref(k);if(rf.length)h+='<h3>Tham chiếu Tháng 11 (đã chốt)</h3><div class="ref">'+rf.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>';}).join('')+'</div>';
     h+=mcpBlock(k);
-    h+='<h3>Các mục còn chờ số liệu (giống Tháng 11)</h3><div class="t12g">'+secs.map(function(s,i){return '<div class="t12c"><b>'+s+'</b><small>Chờ số liệu tháng 12</small><div class="sk"></div></div>';}).join('')+'</div>';
-    h+='<h3>Nguồn dữ liệu cần nạp</h3><table><thead><tr><th>File</th><th>Dùng cho</th><th>Trạng thái</th></tr></thead><tbody>'+src.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+(x[2]==='ok'&&typeof MCP12!=='undefined'?'<span class="t12chip s">Đã nạp · '+MCP12.meta.asof+'</span>':'<span class="t12chip">Chưa nạp</span>')+'</td></tr>';}).join('')+'</tbody></table>';
+    if(!(k==='hvt'&&typeof HVM12!=='undefined'))h+='<h3>Các mục còn chờ số liệu (giống Tháng 11)</h3><div class="t12g">'+secs.map(function(s,i){return '<div class="t12c"><b>'+s+'</b><small>Chờ số liệu tháng 12</small><div class="sk"></div></div>';}).join('')+'</div>';
+    h+='<h3>Nguồn dữ liệu cần nạp</h3><table><thead><tr><th>File</th><th>Dùng cho</th><th>Trạng thái</th></tr></thead><tbody>'+src.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+(x[2]==='hv'&&typeof HVM12!=='undefined'?'<span class="t12chip s">Đã nạp · đến '+HVM12.meta.asof+'</span>':x[2]==='ok'&&typeof MCP12!=='undefined'?'<span class="t12chip s">Đã nạp · '+MCP12.meta.asof+'</span>':'<span class="t12chip">Chưa nạp</span>')+'</td></tr>';}).join('')+'</tbody></table>';
     h+='<p style="color:var(--muted);font-size:12.5px">Khi anh gửi file tháng 12 (kèm ngày chốt), em nạp vào đúng các mục trên, đồng bộ tất cả tab và nhãn ngày như T11.</p>';
     pg.innerHTML=h;}
   function hideT12(){if(!window.T12ON)return;window.T12ON=false;pg.hidden=true;}
