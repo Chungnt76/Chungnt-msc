@@ -4,6 +4,9 @@ import pandas as pd,json,zlib,base64,sys,warnings,datetime
 warnings.filterwarnings('ignore')
 src,out,asof=sys.argv[1:4]
 d=pd.read_pickle(src); d=d[(d.free=='N')&(d.dstruoc>0)].copy()
+m=pd.read_pickle('/tmp/mcp12.pkl').drop_duplicates('RAWDATA_ADMIN[Outlet_code]')
+VM={str(a):{'LẺ':0,'VIP3':1,'VIP5':2,'VIPSI':3}.get(b,0) for a,b in zip(m['RAWDATA_ADMIN[Outlet_code]'],m['MCP_MASTER[VIP MCH]'])}
+d['vip']=d.kh.astype(str).map(VM).fillna(0).astype(int)  # nhóm KH theo MCP T12 (LẺ/VIP3/VIP5/VIPSI); KH ngoài MCP = LẺ
 d['so']=d.dstruoc; d['k']=(d.l1=='Kênh On Premise').astype(int)
 ASM={'T. Gia Lai':'Nguyễn Thanh Hải','T. Đắk Lắk':'Nguyễn Văn Quyền','TP. Đà Nẵng':'Nguyễn Thành Nhuận','T. Khánh Hòa':'Lê Nguyễn Thành Vinh','T. Quảng Ngãi':'Đặng Quang Vinh'}
 AL=sorted(set(ASM.values())); d['asm']=d.prov.map(ASM)
@@ -22,13 +25,13 @@ def agg(g,keys):
     pc=g.drop_duplicates(keys+['kh','date']).groupby(keys).size()
     ln=g.drop_duplicates(keys+['ord','prod']).groupby(keys).size()
     return so,aso,pc,ln
-so,aso,pc,ln=agg(d,['pos','k'])
-e=d[d.ex]; so2,aso2,pc2,ln2=agg(e,['pos','k'])
+so,aso,pc,ln=agg(d,['pos','k','vip'])
+e=d[d.ex]; so2,aso2,pc2,ln2=agg(e,['pos','k','vip'])
 R=[]
-for (p,k) in so.index:
-    g=lambda s:int(round(s.get((p,k),0)))
-    R.append([pi[p],k,g(so),g(aso),g(pc),g(ln),g(so2),g(aso2),g(pc2),g(ln2)])
-# On theo loại hình + Off
+for (p,k,v) in so.index:
+    g=lambda s:int(round(s.get((p,k,v),0)))
+    R.append([pi[p],k,v,g(so),g(aso),g(pc),g(ln),g(so2),g(aso2),g(pc2),g(ln2)])
+# On theo loại hình + Off (không tách nhóm KH)
 so_t,aso_t,pc_t,ln_t=agg(d,['pos','ty'])
 TY=[[pi[p],int(t),int(round(so_t[(p,t)])),int(aso_t[(p,t)]),int(pc_t[(p,t)])] for (p,t) in so_t.index]
 # theo ngày × ASM
@@ -46,5 +49,5 @@ ua=d.groupby('asm').kh.nunique().to_dict(); UA=[int(ua.get(a,0)) for a in AL]
 dmax=int(asof.split('/')[0]); wd=[x for x in range(1,dmax+1) if datetime.date(2026,12,x).weekday()!=6]
 D={'meta':{'asof':asof,'asof_day':dmax,'mtd_days':len(wd),'days_total':27,'so':'DS_trước_CK (khớp Sale_out TARGETACTUAL)','types':TYPES,'div':DIV,'rows':len(d)},'asm':AL,'npp':NPP,'ss':SS,'sm':SM,'r':R,'ty':TY,'day':DAY,'dv':DV,'da':DA,'ua':UA}
 z=base64.b64encode(zlib.compress(json.dumps(D,ensure_ascii=False,separators=(',',':')).encode(),9)).decode()
-open(out,'w').write('/* SO T12 từ RAW_DATA đơn hàng — r: [smIdx,kênh(0 Off/1 On),SO,ASO,PC,Lines,SO(ko Meat&Bia),ASO(ko),PC(ko),Lines(ko)]; ty: [sm,loại hình,SO,ASO,PC]; day: [asm,ngày,SO,KH]; dv: [sm,ngành,SO]; da: [asm,ngành,ASO] — tools/build_so12.py */\nconst SO12 = __z("'+z+'");\n')
+open(out,'w').write('/* SO T12 từ RAW_DATA đơn hàng — r: [smIdx,kênh(0 Off/1 On),nhóm KH(0 LẺ/1 VIP3/2 VIP5/3 VIPSI),SO,ASO,PC,Lines,SO(ko Meat&Bia),ASO(ko),PC(ko),Lines(ko)]; ty: [sm,loại hình,SO,ASO,PC]; day: [asm,ngày,SO,KH]; dv: [sm,ngành,SO]; da: [asm,ngành,ASO] — tools/build_so12.py */\nconst SO12 = __z("'+z+'");\n')
 print(len(SM),len(R),len(z),d.so.sum()/1e9,d.kh.nunique(),wd.__len__())
