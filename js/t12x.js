@@ -158,5 +158,5 @@ function bind(pg,k){
   var q=pg.querySelector('[data-q]');if(q)q.oninput=function(){S.q=q.value.trim().toLowerCase();snap(pg,S);redo();var n=pg.querySelector('[data-q]');n.focus();n.setSelectionRange(n.value.length,n.value.length);};
   pg.querySelectorAll('[data-t]').forEach(function(t){t.onclick=function(){t.textContent=t.textContent==='▾'?'▸':'▾';var tr=t.closest('tr');S.open[tr.dataset.k]=t.textContent==='▾';vis(pg);};});}
 function snap(pg,S){pg.querySelectorAll('tr[data-id]').forEach(function(r){var t=r.querySelector('[data-t]');if(t)S.open[r.dataset.k]=t.textContent==='▾';});}
-window.T12X={ok:function(k){return !!PRE[k]&&typeof SO12!=='undefined'&&typeof TG12!=='undefined';},html:html,bind:bind,rerender:function(k){window.t12Render(k)}};
+window.T12X={agg:function(){B=build();return {B:B,root:tree(B)}},ok:function(k){return !!PRE[k]&&typeof SO12!=='undefined'&&typeof TG12!=='undefined';},html:html,bind:bind,rerender:function(k){window.t12Render(k)}};
 })();
