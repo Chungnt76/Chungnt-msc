@@ -1561,7 +1561,7 @@ window.__z=function(b){var t=atob(b),u=new Uint8Array(t.length);for(var i=0;i<t.
 <script src="data/TG12.js?v=g1230"></script>
 <script src="data/SO12.js?v=x1230"></script>
 <script src="js/t12.js?v=x1230"></script>
-<script src="js/t12x.js?v=x1230"></script>
+<script src="js/t12x.js?v=x1231"></script>
 <script type="text/plain" id="huong-dan-claude-t11">
 HƯỚNG DẪN CHO CLAUDE — CẬP NHẬT 3 TAB "Hội viên Masan", "Tăng doanh số", "Combo" (tháng 11) TRÊN TRANG NÀY
 Repo: chungnt76/Chungnt-msc (GitHub Pages). Không tạo link mới, không đổi tên index.html.
@@ -3854,6 +3854,7 @@ function curPage(){const b=document.querySelector('#pageTabs button.on');return 
 function updScope(){
   const el=document.getElementById('scopeNote'); if(!el) return;
   if(['pgNv','pgHs','pgTb','pgSpt'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden;})){el.innerHTML='';el.hidden=true;return;}
+  if(window.T12ON){el.hidden=true;el.innerHTML='';return;}
   const pg=curPage(), oo=F.oo!=='all', vip=F.vip!=='all', msg=[];
   const OO=F.oo==='OFF'?'Off Premise':'On Premise';
   const ytd=pg==='som'&&!document.getElementById('somYtd').hidden;
