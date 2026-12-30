@@ -80,6 +80,7 @@
     function open(v){p.hidden=!v;$('#mxbtn').setAttribute('aria-expanded',v?'true':'false');}
     function pick(k,m){
       open(false);
+      if(m===12&&(k==='ap'||k==='nv5'))m=11; /* AP Quý 4 và Giải pháp T11–12 phủ cả tháng 12: mở thẳng trang gốc */
       if(m===12){window.v2go(k);setTimeout(function(){window.t12Show&&window.t12Show(k);update();var t=$('#v3sticky');if(t&&window.scrollY>t.offsetTop+200)window.scrollTo({top:t.offsetTop,behavior:'auto'});},120);return;}
       if(k==='ap'&&(m===10||m===11)){ /* AP Quý 4: đổi tháng bằng bộ chọn riêng của tab để số liệu nhảy đúng tháng */
         window.v2go(k);
