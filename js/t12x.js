@@ -26,7 +26,8 @@ function build(){
   if(typeof HVM12!=='undefined')HVM12.rows.forEach(function(r){var o=L[HVM12.sm[r[0]][0]];if(!o)return;o.hvkh++;o.hvtg+=r[4];o.hvbase+=r[5];o.hvtot+=r[6];if(r[8]>=1)o['l'+r[8]]++;o.pt+=r[9];});
   if(typeof COMBO12!=='undefined'){var kh={};COMBO12.rows.forEach(function(r){var o=L[COMBO12.sr[r[0]][0]];if(!o)return;if(oi>=0&&(r[3]===0?0:1)!==oi)return;o.cbsu+=r[6];o.cbds+=r[8];var k=o.code+'|'+r[1];if(!kh[k]){kh[k]=1;o.cbkh++;}});}
   var p11={};try{T11.forEach(function(x){var v=(x.v||{})[(F.ex?'x':'a')+'|'+(oi<0?'all':(oi?'ON':'OFF'))+(F.vip==='all'?'':'|'+F.vip)];if(v)p11[x.asm+'|'+x.ss]=(p11[x.asm+'|'+x.ss]||0)+v.so;});}catch(e){}
-  return {tgOK:oi<0&&vm<0,L:Object.keys(L).map(function(k){return L[k]}).filter(function(o){return o.so||o.tg||o.mcp0+o.mcp1||o.hvkh||o.cbsu}),p11:p11,md:md,tot:D.meta.days_total,F:F};
+  var sk=(F.ex?'x':'a')+'|'+(oi<0?'all':(oi?'ON':'OFF'))+(F.vip==='all'?'':'|'+F.vip),pm=[[typeof T9!=='undefined'?T9:[],24],[typeof T10!=='undefined'?T10:[],27],[typeof T11!=='undefined'?T11:[],25]].map(function(a){var m={};a[0].forEach(function(x){var v=(x.v||{})[sk];if(v){var k=x.asm+'|'+x.ss,e=m[k]||(m[k]={so:0,pc:0,ln:0,sm:0});e.so+=v.so;e.pc+=v.pc;e.ln+=v.lines;e.sm+=v.sm;}});return {d:a[1],m:m};});
+  return {pm:pm,tgOK:oi<0&&vm<0,L:Object.keys(L).map(function(k){return L[k]}).filter(function(o){return o.so||o.tg||o.mcp0+o.mcp1||o.hvkh||o.cbsu}),p11:p11,md:md,tot:D.meta.days_total,F:F};
 }
 function node(name,lv,key){var o={name:name,lv:lv,key:key,ch:[],lf:[],ss:{},sn:[0,0,0,0,0,0,0,0],tn:[0,0,0,0,0,0,0,0],ty:[0,0,0,0,0,0,0,0],mt:[0,0,0,0,0,0,0,0]};NUM.forEach(function(k){o[k]=0});return o;}
 function add(o,l){NUM.forEach(function(k){o[k]+=l[k]});for(var i=0;i<8;i++){o.sn[i]+=l.sn[i];o.tn[i]+=l.tn[i];o.ty[i]+=l.ty[i];o.mt[i]+=l.mt[i];}o.ss[l.a+'|'+l.s.replace(/^[^-]*-/,'')]=1;o.lf.push(l);}
@@ -37,6 +38,16 @@ function tree(B){var root=node('Toàn Miền',-1,'r'),A={};
     var d=node(l.nm,3,ss.key+'|'+l.code);d.code=l.code;add(d,l);d.leaf=true;ss.ch.push(d);});
   Object.keys(A).forEach(function(k){var a=A[k];root.ch.push(a);Object.keys(a._n).forEach(function(n){var np=a._n[n];a.ch.push(np);Object.keys(np._s).forEach(function(s){np.ch.push(np._s[s]);});});});
   return root;}
+/* bình quân T9–T11 (cùng bộ SS có mặt đủ 3 tháng, cùng bộ lọc): SO/ngày, PC/ngày/ĐDKD, LPPC; số T12 cũng tính trên đúng bộ SS đó để so sánh cùng cơ sở; ĐDKD so với bình quân/ĐDKD của SS (không có số ĐDKD các tháng trước) */
+function lk(l){return l.a+'|'+l.s.replace(/^[^-]*-/,'')}
+function bq(o){if(o._bq)return o._bq;var lv=o.lv===3,ks=Object.keys(o.ss||{}).filter(function(k){return B.pm.every(function(P){var e=P.m[k];return e&&e.so>0&&e.sm>0})}),set={};ks.forEach(function(k){set[k]=1});
+  var r={so:NaN,pcd:NaN,lppc:NaN,cso:0,cpc:0,cln:0,cn:0};
+  if(!ks.length)return o._bq=r;
+  (o.leaf?[o]:o.lf).forEach(function(l){var L=o.leaf?o.lf[0]:l;if(set[lk(L)]){r.cso+=l.so;r.cpc+=l.pc;r.cln+=l.ln;r.cn+=l.ndd||1;}});
+  var so=[],pc=[],lp=[];
+  B.pm.forEach(function(P){var a=0,c=0,l=0,m=0;ks.forEach(function(k){var e=P.m[k];a+=e.so;c+=e.pc;l+=e.ln;m+=e.sm});so.push(a/P.d/(lv?m:1));pc.push(c/P.d/m);if(c)lp.push(l/c);});
+  var av=function(x){return x.length?x.reduce(function(p,q){return p+q},0)/x.length:NaN};
+  r.so=av(so);r.pcd=av(pc);r.lppc=av(lp);return o._bq=r;}
 /* ---------- cột ---------- */
 function ndd(o){return o.ndd||1;}
 var C={
@@ -47,6 +58,12 @@ var C={
  spd:{l:'SO/ngày LV (tr)',v:function(o){return o.so/B.md},f:function(v){return n1(v/1e6)}},
  need:{l:'Cần/ngày để đạt CT (tr)',v:function(o){return Math.max(0,o.tg-o.so)/(B.tot-B.md)},f:function(v){return v?n1(v/1e6):'–'}},
  g11:{l:'SO/ngày vs T11',v:function(o){if(o.lv===3||!o.ss)return NaN;var s=0,k;for(k in o.ss)s+=B.p11[k]||0;return s?(o.so/B.md)/(s/25)-1:NaN;},f:function(v){return isFinite(v)?(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+'%':'–'},fl:function(o,v){return isFinite(v)?(v>=0.05?GR:v>=0?AM:RD):''}},
+ bqs:{l:'BQ T9–11: SO/ngày (tr)',v:function(o){return bq(o).so},f:function(v){return isFinite(v)?n1(v/1e6):'–'}},
+ dbs:{l:'SO/ngày vs BQ T9–11',v:function(o){var q=bq(o);return q.so&&q.cso?(q.cso/B.md)/q.so-1:NaN},f:function(v){return isFinite(v)?(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+'%':'–'},fl:function(o,v){return isFinite(v)?(v>=0.03?GR:v>=-0.03?AM:RD):''}},
+ bqp:{l:'BQ T9–11: PC/ngày/ĐDKD',v:function(o){return bq(o).pcd},f:n1},
+ dbp:{l:'PC/ngày/ĐDKD vs BQ',v:function(o){var q=bq(o);return isFinite(q.pcd)&&q.cn?q.cpc/B.md/q.cn-q.pcd:NaN},f:function(v){return isFinite(v)?(v>=0?'+':'')+n1(v):'–'},fl:function(o,v){return isFinite(v)?(v>=0?GR:v>=-0.5?AM:RD):''}},
+ bql:{l:'BQ T9–11: LPPC',v:function(o){return bq(o).lppc},f:n2},
+ dbl:{l:'LPPC vs BQ',v:function(o){var q=bq(o);return isFinite(q.lppc)&&q.cpc?q.cln/q.cpc-q.lppc:NaN},f:function(v){return isFinite(v)?(v>=0?'+':'')+n2(v):'–'},fl:function(o,v){return isFinite(v)?(v>=0?GR:v>=-0.2?AM:RD):''}},
  a0:{l:'Active Off',v:function(o){return o.mcp0?o.aso0/o.mcp0:NaN},f:pc1,fl:function(o,v){return isFinite(v)?(v>=.95?GR:v>=.9?AM:RD):''}},
  a1:{l:'Active On',v:function(o){return o.mcp1?o.aso1/o.mcp1:NaN},f:pc1,fl:function(o,v){return isFinite(v)?(v>=.7?GR:v>=.6?AM:RD):''}},
  aso:{l:'ASO (quầy có đơn)',v:function(o){return o.aso0+o.aso1},f:f0},
@@ -74,24 +91,24 @@ NG.forEach(function(n,i){C['ng'+i]={l:n+' %Đạt',v:function(o){return o.tn[i]?
 TYN.forEach(function(n,i){C['ty'+i]={l:n+' ASO/MCP',v:function(o){return o.mt[i]?o.ty[i]/o.mt[i]:NaN},f:function(v){return isFinite(v)?pc1(v):'–'},fl:function(o,v){return isFinite(v)?(v>=.7?GR:v>=.6?AM:RD):''}};});
 var B={};
 var PRE={
- ov:['tg','so','dat','gap','spd','g11','a0','a1','pcd','lppx','hvd','cbs'],
- t11:['tg','so','dat','gap','spd','g11','a0','a1','pcd','lppx','hvd','cbs'],
- so:['tg','so','dat','gap','spd','need','g11'].concat(NG.map(function(x,i){return 'ng'+i})),
+ ov:['tg','so','dat','gap','spd','bqs','dbs','a0','a1','pcd','dbp','lppx','hvd','cbs'],
+ t11:['tg','so','dat','gap','spd','bqs','dbs','a0','a1','pcd','dbp','lppx','hvd','cbs'],
+ so:['tg','so','dat','gap','spd','need','bqs','dbs'].concat(NG.map(function(x,i){return 'ng'+i})),
  cat:['so','dat'].concat(NG.map(function(x,i){return 'ng'+i})),
- pc:['pc','pcd','lppc','lppx','aso','mcp','a0','a1'],
- hs:['cp','pc','hs','pcd','aso','mcp','a0','a1','spd'],
+ pc:['pc','pcd','bqp','dbp','lppc','bql','dbl','lppx','aso','mcp','a0','a1'],
+ hs:['cp','pc','hs','pcd','bqp','dbp','aso','mcp','a0','a1','spd','dbs'],
  on7:['a1','aso','mcp'].concat(TYN.map(function(x,i){return 'ty'+i})),
- r360:['dat','gap','g11','a0','a1','pcd','lppx','hvd','cbs'],
+ r360:['dat','gap','dbs','a0','a1','pcd','dbp','lppx','hvd','cbs'],
  hvt:['hvkh','hvtg','hvb','hvt','hvd','hvl','hvr','hvp'],
  combo:['cbk','cbs','cbd','cbp','pc','aso']
 };
 var CAP={ov:'Tổng quan T12 — mọi chỉ số theo ASM → NPP → SS → ĐDKD',t11:'Tháng 12 MTD — mọi chỉ số theo ASM → NPP → SS → ĐDKD',so:'SO vs Chỉ tiêu theo ASM → NPP → SS → ĐDKD (kèm %Đạt từng ngành hàng)',cat:'Ngành hàng: %Đạt chỉ tiêu từng ngành theo ASM → NPP → SS → ĐDKD',pc:'PC & LPPC theo ASM → NPP → SS → ĐDKD',hs:'Hiệu suất bán hàng (call plan → PC → Active) theo ASM → NPP → SS → ĐDKD',on7:'Kênh On 7 loại hình: %ASO / MCP theo ASM → NPP → SS → ĐDKD',r360:'Review 360: điểm mạnh / yếu của từng ASM, SS, ĐDKD',hvt:'Hội viên Masan theo ASM → NPP → SS → ĐDKD',combo:'Combo theo ASM → NPP → SS → ĐDKD'};
 var INS={ /* [tiêu đề, cấp(2=SS,3=ĐDKD), cột, hướng(1=thấp nhất,-1=cao nhất), điều kiện] */
- ov:[['SS còn thiếu chỉ tiêu nhiều nhất (tr)',2,'gap',-1],['ĐDKD còn thiếu chỉ tiêu nhiều nhất (tr)',3,'gap',-1],['SS có Active Off thấp nhất',2,'a0',1],['SS có Active On thấp nhất',2,'a1',1]],
- so:[['SS còn thiếu chỉ tiêu nhiều nhất (tr)',2,'gap',-1],['ĐDKD còn thiếu chỉ tiêu nhiều nhất (tr)',3,'gap',-1],['SS tăng trưởng SO/ngày thấp nhất vs T11',2,'g11',1],['NPP còn thiếu chỉ tiêu nhiều nhất (tr)',1,'gap',-1]],
+ ov:[['SS còn thiếu chỉ tiêu nhiều nhất (tr)',2,'gap',-1],['ĐDKD còn thiếu chỉ tiêu nhiều nhất (tr)',3,'gap',-1],['SS có Active Off thấp nhất',2,'a0',1],['SS có Active On thấp nhất',2,'a1',1],['SS SO/ngày giảm mạnh nhất vs BQ T9–11',2,'dbs',1]],
+ so:[['SS còn thiếu chỉ tiêu nhiều nhất (tr)',2,'gap',-1],['ĐDKD còn thiếu chỉ tiêu nhiều nhất (tr)',3,'gap',-1],['SS SO/ngày giảm mạnh nhất vs BQ T9–11',2,'dbs',1],['NPP còn thiếu chỉ tiêu nhiều nhất (tr)',1,'gap',-1]],
  cat:[['SS Cafe %Đạt thấp nhất',2,'ng2',1],['SS Meat %Đạt thấp nhất',2,'ng5',1],['SS Bia %Đạt thấp nhất',2,'ng7',1],['SS Bev %Đạt thấp nhất',2,'ng4',1]],
- pc:[['SS có PC/ngày/ĐDKD thấp nhất',2,'pcd',1],['ĐDKD có PC/ngày thấp nhất',3,'pcd',1],['SS có LPPC (ko Meat&Bia) thấp nhất',2,'lppx',1]],
- hs:[['SS có hiệu suất PC/call plan thấp nhất',2,'hs',1],['ĐDKD có hiệu suất thấp nhất',3,'hs',1],['SS có Active Off thấp nhất',2,'a0',1]],
+ pc:[['SS có PC/ngày/ĐDKD thấp nhất',2,'pcd',1],['ĐDKD có PC/ngày thấp nhất',3,'pcd',1],['SS có LPPC (ko Meat&Bia) thấp nhất',2,'lppx',1],['SS có PC/ngày/ĐDKD tụt xa BQ T9–11 nhất',2,'dbp',1]],
+ hs:[['SS có hiệu suất PC/call plan thấp nhất',2,'hs',1],['ĐDKD có hiệu suất thấp nhất',3,'hs',1],['SS có Active Off thấp nhất',2,'a0',1],['ĐDKD có PC/ngày thấp hơn BQ SS nhiều nhất',3,'dbp',1]],
  on7:[['SS có Active On thấp nhất',2,'a1',1],['ĐDKD có Active On thấp nhất',3,'a1',1]],
  r360:[['SS yếu nhất theo %Đạt CT',2,'dat',1],['SS Active Off thấp nhất',2,'a0',1],['SS PC/ngày thấp nhất',2,'pcd',1]],
  hvt:[['SS có %Đạt nền hội viên thấp nhất',2,'hvd',1],['ĐDKD có % KH đạt mức thấp nhất',3,'hvr',1]],
@@ -128,7 +145,7 @@ function html(k){
   var tot='<tr style="font-weight:800;background:#e0f2fe;border-bottom:2px solid #0369a1"><td style="text-align:left;padding:5px 8px;position:sticky;left:0;background:#e0f2fe">Toàn Miền</td>'+cols.map(function(c){return cell(C[c],root,c)}).join('')+'</tr>';
   rows(root,k,cols,S.sort,S.open,S.q,out,'');
   var tools='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><span style="font-size:12px;color:var(--muted);font-weight:700">MỞ TỚI:</span>'+['ASM','NPP','SS','ĐDKD'].map(function(x,i){return '<button data-d="'+i+'" style="border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:'+(S.depth===i?'#0ea5e9;color:#fff':'#fff')+';cursor:pointer">'+x+'</button>'}).join('')+'<input data-q placeholder="Tìm SS / ĐDKD / mã…" value="'+S.q+'" style="border:1px solid var(--line);border-radius:8px;padding:4px 10px;min-width:200px"><span style="font-size:12px;color:var(--muted)">Bấm tiêu đề cột để sắp xếp · bấm ▸ để mở từng cấp · ô đỏ = dưới mục tiêu, vàng = sát, xanh = đạt</span></div>';
-  var legend='<p style="color:var(--muted);font-size:12.5px;margin:6px 0">Mốc đánh giá: %Đạt CT xanh ≥100% · vàng ≥ time gone '+(B.md/B.tot*100).toFixed(1).replace('.',',')+'% ('+B.md+'/'+B.tot+' ngày LV) · đỏ thấp hơn; Active Off ≥95%, Active On ≥70%; PC/ngày/ĐDKD ≥12; LPPC ≥6,5 (có Meat&Bia) / ≥5,3 (không); hiệu suất PC/call plan ≥60%. Nguồn: RAW_DATA đến '+SO12.meta.asof+' (SO = DS trước CK), TARGETACTUAL (chỉ tiêu), MCP 10/12, Hội viên '+(typeof HVM12!=='undefined'?HVM12.meta.asof:'–')+', Combo '+(typeof COMBO12!=='undefined'?COMBO12.meta.asof:'–')+'.</p>';
+  var legend='<p style="color:var(--muted);font-size:12.5px;margin:6px 0">Mốc đánh giá: %Đạt CT xanh ≥100% · vàng ≥ time gone '+(B.md/B.tot*100).toFixed(1).replace('.',',')+'% ('+B.md+'/'+B.tot+' ngày LV) · đỏ thấp hơn; Active Off ≥95%, Active On ≥70%; PC/ngày/ĐDKD ≥12; LPPC ≥6,5 (có Meat&Bia) / ≥5,3 (không); hiệu suất PC/call plan ≥60%. Nguồn: RAW_DATA đến '+SO12.meta.asof+' (SO = DS trước CK), TARGETACTUAL (chỉ tiêu), MCP 10/12, Hội viên '+(typeof HVM12!=='undefined'?HVM12.meta.asof:'–')+', Combo '+(typeof COMBO12!=='undefined'?COMBO12.meta.asof:'–')+'.</p> · <b>BQ T9–11</b> = trung bình SO/ngày LV (24, 27, 25 ngày), PC/ngày/ĐDKD và LPPC của 3 tháng cùng SS và cùng bộ lọc; ĐDKD so với mức bình quân/ĐDKD của SS (không có số ĐDKD các tháng trước).';
   return '<h3 style="color:var(--sky7)">'+CAP[k]+'</h3>'+H.fNote()+cards(k,root)+insights(k,root)+'<h3>Bảng khoan sâu</h3>'+tools+'<div data-x style="overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:10px"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead style="position:sticky;top:0;z-index:2">'+head+'</thead><tbody>'+tot+out.join('')+'</tbody></table></div>'+legend;}
 function vis(pg){var rs=pg.querySelectorAll('tr[data-id]'),open={};rs.forEach(function(r){var t=r.querySelector('[data-t]');open[r.dataset.id]=t&&t.textContent==='▾';});
   var par={};rs.forEach(function(r){par[r.dataset.id]=r.dataset.p;});
